@@ -522,13 +522,14 @@ List<Assessment> defaultPlan(String type, List<String> coTexts) {
     final h = (n + 1) ~/ 2;
     final ct = cos.sublist(0, h < 4 ? h : 4);
     plan[0].questions = qs(ct, (_) => 5, (i) => '${i + 1}');
-    final na = h < 3 ? h : 3;
-    final asg = cos.sublist(n - na);
-    plan[1].questions = qs(asg, (c) => c == 1 ? 10 : 5, (i) => '${i + 1}');
     var nm = (n * 0.6 + 0.01).round();
     if (nm < 1) nm = 1;
     if (nm > 6) nm = 6;
     final mid = cos.sublist(0, nm);
+    // The assignment covers the last COs, plus any CO that neither the class test nor the mid-term covers.
+    final na = h < 3 ? h : 3;
+    final asg = {...cos.where((k) => !ct.contains(k) && !mid.contains(k)), ...cos.sublist(n - na)}.toList()..sort();
+    plan[1].questions = qs(asg, (c) => c == 1 ? 10 : 5, (i) => '${i + 1}');
     plan[2].questions = qs(mid, (c) => ((30 / c).round()).clamp(5, 30).toDouble(), (i) => '${i ~/ 2 + 1}', sub: true);
     plan[3].questions = qs(cos, (c) => ((60 / c).round()).clamp(5, 60).toDouble(), (i) => '${i ~/ 2 + 1}', sub: true);
   }
