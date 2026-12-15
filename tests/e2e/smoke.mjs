@@ -117,11 +117,11 @@ for (const [label, file] of [['Offerings', '03-admin-offerings'], ['Courses', '0
 
 p = await open('&as=teacher1@pu.edu&pw=' + encodeURIComponent(PW), 'teacher');
 await shot(p, '07-teacher-home');
-await semantics(p);
-await click(p, 'Measurement and Instrumentation');
+// Flutter draws on a canvas, so click by position: first course card, then the four tabs.
+await p.mouse.click(180, 205);
 await shot(p, '08-course-overview');
-for (const [label, file] of [['Students', '09-students'], ['Questions & Marks', '10-marks'], ['Results', '11-results']]) {
-  await click(p, label);
+for (const [x, file] of [[540, '09-students'], [900, '10-marks'], [1260, '11-results']]) {
+  await p.mouse.click(x, 80);
   await shot(p, file);
 }
 await p.mouse.wheel(0, 700);
