@@ -1,0 +1,29 @@
+name: pu_eee_obe
+description: OBE CO/PO attainment system for the Department of EEE, Prime University (Flutter Web + Firebase).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: any
+  firebase_auth: any
+  cloud_firestore: any
+  http: any
+  web: any
+  excel: any
+  pdf: any
+  printing: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/curriculum.json
