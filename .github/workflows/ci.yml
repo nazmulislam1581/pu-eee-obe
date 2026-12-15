@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,23 +22,44 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Flutter version
-        run: flutter --version
+      - name: Pub get, analyze, test, build (logs kept)
+        id: checks
+        shell: bash
+        run: |
+          mkdir -p ci-logs
+          status=0
+          run() { # name, command...
+            local name="$1"; shift
+            echo "=== $name ===" | tee "ci-logs/$name.txt"
+            if "$@" >> "ci-logs/$name.txt" 2>&1; then echo "PASS $name" >> ci-logs/summary.txt; else echo "FAIL $name" >> ci-logs/summary.txt; status=1; fi
+            tail -n 60 "ci-logs/$name.txt"
+          }
+          flutter --version > ci-logs/flutter-version.txt 2>&1
+          run 1-pub-get flutter pub get
+          flutter pub deps --style=compact > ci-logs/deps.txt 2>&1 || true
+          run 2-analyze flutter analyze --no-fatal-infos
+          run 3-test flutter test --reporter expanded
+          run 4-build-web flutter build web --release
+          echo "commit ${GITHUB_SHA}" >> ci-logs/summary.txt
+          cat ci-logs/summary.txt
+          echo "status=$status" >> "$GITHUB_OUTPUT"
 
-      - name: Get packages
-        run: flutter pub get
+      - name: Publish logs to branch ci-results
+        if: always() && github.event_name == 'push'
+        shell: bash
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git worktree add --orphan -b ci-results-tmp /tmp/ciwt
+          cp -r ci-logs/* /tmp/ciwt/
+          cd /tmp/ciwt
+          git add -A
+          git commit -q -m "CI logs for ${GITHUB_SHA}"
+          git push -f origin HEAD:ci-results
 
-      - name: Resolved package versions
-        run: flutter pub deps --style=compact | head -n 80
-
-      - name: Analyze
-        run: flutter analyze --no-fatal-infos
-
-      - name: Test (calculation engine vs. Excel workbooks)
-        run: flutter test
-
-      - name: Build web
-        run: flutter build web --release
+      - name: Fail if a check failed
+        if: steps.checks.outputs.status != '0'
+        run: exit 1
 
       - name: Upload web build
         uses: actions/upload-artifact@v4
