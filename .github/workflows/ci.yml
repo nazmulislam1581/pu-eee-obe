@@ -48,9 +48,12 @@ jobs:
           flutter pub deps --style=compact > ci-logs/deps.txt 2>&1 || true
           run 2-analyze flutter analyze --no-fatal-infos
           run 3-test flutter test --reporter expanded
+          mkdir -p ci-logs/reports && cp -r build/test-output/* ci-logs/reports/ 2>/dev/null || true
           run 4-build-web flutter build web --release
           run 5-npm-install npm install --no-audit --no-fund
           run 6-rules-test npm run test:rules
+          run 7-playwright-install npx playwright install --with-deps chromium
+          run 8-e2e npm run test:e2e
           echo "commit ${GITHUB_SHA}" >> ci-logs/summary.txt
           cat ci-logs/summary.txt
           echo "status=$status" >> "$GITHUB_OUTPUT"

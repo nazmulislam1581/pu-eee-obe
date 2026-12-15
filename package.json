@@ -4,11 +4,13 @@
   "type": "module",
   "description": "Security-rules tests for the PU EEE OBE Firestore database (run with the Firebase emulator).",
   "scripts": {
-    "test:rules": "firebase emulators:exec --only firestore --project demo-obe \"node --test tests/rules/rules.test.js\""
+    "test:rules": "firebase emulators:exec --only firestore --project demo-obe \"node --test tests/rules/rules.test.js\"",
+    "test:e2e": "firebase emulators:exec --only auth,firestore,hosting --project demo-obe \"node tests/e2e/smoke.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^4.0.0",
     "firebase": "^11.0.0",
-    "firebase-tools": "^14.0.0"
+    "firebase-tools": "^14.0.0",
+    "playwright": "^1.50.0"
   }
 }
