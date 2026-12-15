@@ -80,12 +80,24 @@ App protiti 60 second e nije save kore; upore **Save** button o ache.
 
 ---
 
-## 4. Security
+## 4. Automatic tests (protita push e GitHub Actions)
+| Check | Ki dekhe |
+|---|---|
+| `flutter analyze` | code e error / warning nai |
+| `test/engine_test.dart` | 92 ta Excel workbook er CO/PO result ar program PO result app er engine er sathe hubohu mile |
+| `test/report_output_test.dart` | PDF report, Excel export toiri hoy; Excel marks template upload korle sob marks thik moto fire ashe |
+| `tests/rules/rules.test.js` | Firebase emulator e 17 ta security rule test (teacher onner course dekhte/bodlate pare na, submit er por lock, ityadi) |
+| `tests/e2e/smoke.mjs` | Emulator e sample data diye browser e app chalay, admin ar teacher hisebe screenshot ney |
+| `flutter build web` | website build hoy |
+
+Protita run er log, screenshot ar sample report `ci-results` branch e thake.
+
+## 5. Security
 - Shudhu `staff` list e thaka, email-verified account dhukte pare.
 - Teacher shudhu tar nijer assigned course dekhe, ar shudhu draft thakle students/marks bodlate pare.
 - Admin sob dekhe ar bodlate pare. Rules: [`firestore.rules`](firestore.rules).
 
-## 5. Folder
+## 6. Folder
 | Path | Ki |
 |---|---|
 | `lib/engine/obe_engine.dart` | CO/PO calculation (pure Dart) |
