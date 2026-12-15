@@ -22,6 +22,15 @@ jobs:
           channel: stable
           cache: true
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
       - name: Pub get, analyze, test, build (logs kept)
         id: checks
         shell: bash
@@ -40,6 +49,8 @@ jobs:
           run 2-analyze flutter analyze --no-fatal-infos
           run 3-test flutter test --reporter expanded
           run 4-build-web flutter build web --release
+          run 5-npm-install npm install --no-audit --no-fund
+          run 6-rules-test npm run test:rules
           echo "commit ${GITHUB_SHA}" >> ci-logs/summary.txt
           cat ci-logs/summary.txt
           echo "status=$status" >> "$GITHUB_OUTPUT"

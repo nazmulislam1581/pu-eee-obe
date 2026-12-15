@@ -17,3 +17,7 @@ build/
 firebase-debug.log
 firestore-debug.log
 *.log
+
+# Node (rules tests)
+node_modules/
+package-lock.json
