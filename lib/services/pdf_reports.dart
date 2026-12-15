@@ -32,7 +32,6 @@ String _today() {
 
 const _blue = PdfColor.fromInt(0xFF1F4E79);
 const _light = PdfColor.fromInt(0xFFDDEBF7);
-const _green = PdfColor.fromInt(0xFFE2EFDA);
 
 pw.TextStyle get _small => const pw.TextStyle(fontSize: 8);
 pw.TextStyle get _hdr => pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold);

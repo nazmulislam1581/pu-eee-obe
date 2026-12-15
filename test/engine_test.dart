@@ -51,7 +51,7 @@ void main() {
   });
 
   test('levelFor uses the highest benchmark reached', () {
-    const b = ObeSettings().benchmarks;
+    final b = const ObeSettings().benchmarks;
     expect(levelFor(40, 40, b), 3);
     expect(levelFor(32, 40, b), 3); // exactly 80%
     expect(levelFor(31, 40, b), 2);
