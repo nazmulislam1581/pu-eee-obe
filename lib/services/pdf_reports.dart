@@ -51,6 +51,65 @@ pw.Widget _section(String text) => pw.Container(
       child: pw.Text(t(text), style: pw.TextStyle(color: PdfColors.white, fontWeight: pw.FontWeight.bold, fontSize: 10)),
     );
 
+/// "Batch 64th (Day)"; with several batches in the course and none chosen: all of them, e.g. "Batch 62, Batch 63".
+String _batchText(Offering o, String? batch) {
+  if (batch != null) return batchLabel(batch);
+  final b = o.batches;
+  if (b.length == 1) return batchLabel(b.first);
+  return b.map(batchLabel).join(', ');
+}
+
+/// Printable width of the page being built (A4 portrait or landscape minus margins); set by each report.
+double _avail = 539;
+
+/// Column widths that fit the text: every column is as wide as its longest cell (headers may wrap between words),
+/// the table fills the page width, and when it is too wide the widest column wraps between words.
+Map<int, pw.TableColumnWidth> _fitWidths(List<String> headers, List<List<String>> rows) {
+  const cw = 4.5, hw = 5.0, pad = 8.0;
+  final n = headers.length;
+  final w = List<double>.filled(n, 0), minW = List<double>.filled(n, 0);
+  double longestWord(String x) => x.split(RegExp(r'[\s\n]+')).fold(0, (a, b) => b.length > a ? b.length : a).toDouble();
+  for (var i = 0; i < n; i++) {
+    final h = t(headers[i]);
+    var full = h.split('\n').fold(0, (a, b) => b.length > a ? b.length : a).toDouble() * hw;
+    var word = longestWord(h) * hw;
+    for (final r in rows) {
+      if (i >= r.length) continue;
+      final c = t(r[i]);
+      final l = c.split('\n').fold(0, (a, b) => b.length > a ? b.length : a).toDouble() * cw;
+      if (l > full) full = l;
+      final lw = longestWord(c) * cw;
+      if (lw > word) word = lw;
+    }
+    w[i] = full + pad;
+    minW[i] = word + pad;
+    if (minW[i] > w[i]) w[i] = minW[i];
+  }
+  var sum = w.fold(0.0, (a, b) => a + b);
+  var guard = 0;
+  while (sum > _avail && guard++ < 5000) {
+    var k = -1;
+    for (var i = 0; i < n; i++) {
+      if (w[i] - 1 >= minW[i] && (k < 0 || w[i] > w[k])) k = i;
+    }
+    if (k < 0) break;
+    w[k] -= 1;
+    sum -= 1;
+  }
+  if (sum < _avail) {
+    final f = _avail / sum;
+    for (var i = 0; i < n; i++) {
+      w[i] *= f;
+    }
+  } else if (sum > _avail) {
+    final f = _avail / sum; // cannot wrap any more: scale everything down
+    for (var i = 0; i < n; i++) {
+      w[i] *= f;
+    }
+  }
+  return {for (var i = 0; i < n; i++) i: pw.FixedColumnWidth(w[i])};
+}
+
 pw.Widget _table(List<String> headers, List<List<String>> rows, {Map<int, pw.TableColumnWidth>? widths, int leftCols = 1}) =>
     pw.TableHelper.fromTextArray(
       headers: headers.map(t).toList(),
@@ -63,16 +122,8 @@ pw.Widget _table(List<String> headers, List<List<String>> rows, {Map<int, pw.Tab
       headerAlignment: pw.Alignment.center,
       cellPadding: const pw.EdgeInsets.symmetric(horizontal: 3, vertical: 2),
       border: pw.TableBorder.all(color: PdfColors.grey500, width: 0.5),
-      columnWidths: widths,
+      columnWidths: widths ?? _fitWidths(headers, rows),
     );
-
-/// Sl, Student ID and Name columns fit their content (Intrinsic), the rest share what is left.
-Map<int, pw.TableColumnWidth> _idNameWidths(bool batch) => {
-      0: const pw.IntrinsicColumnWidth(),
-      1: const pw.IntrinsicColumnWidth(),
-      2: const pw.IntrinsicColumnWidth(),
-      if (batch) 3: const pw.IntrinsicColumnWidth(),
-    };
 
 pw.Widget _bars(List<String> labels, List<double> values, {double max = 3, PdfColor color = _blue, double height = 90}) {
   return pw.Container(
@@ -153,6 +204,7 @@ pw.Widget _header(ObeSettings st, String right) => pw.Container(
 
 /// [batch]: null = all students; otherwise [r] must be o.compute(st, batch: batch).
 Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {String? batch}) async {
+  _avail = 539;
   await _loadLogo();
   final doc = pw.Document(title: '${o.code} OBE report${batch == null ? '' : ' ${batchLabel(batch)}'}', author: st.institution);
   final n = r.nCo;
@@ -171,7 +223,7 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
         ['Level - Term', o.levelTerm],
         ['Semester / Section', '${o.semesterName}  /  ${o.section}'],
         ['Course teacher', o.teacherName.isEmpty ? '-' : o.teacherName],
-        if (batch != null || o.hasBatches) ['Batch', batch == null ? 'All batches' : batchLabel(batch)],
+        if (batch != null || o.hasBatches) ['Batch', _batchText(o, batch)],
         ['Number of students', '${r.nStudents}'],
         ['Competence threshold', '${_f(st.threshold, 0)}% of the marks of a CO'],
         ['Attainment levels', st.benchmarks.map((b) => '${_f(b.pct, 0)}% students -> level ${b.level}').join(';  ')],
@@ -285,7 +337,7 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
           '',
           '',
         ],
-      ], widths: _idNameWidths(o.hasBatches), leftCols: 3),
+      ], leftCols: 3),
       pw.SizedBox(height: 4),
       _table(['Grade', for (final g in kGradeOrder) g], [
         ['Students', for (final g in kGradeOrder) '${ms.gradeCounts[g]}']
@@ -301,7 +353,7 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
           ],
         ['', '', 'Class average', for (var k = 0; k < n; k++) _f(r.classAvgPct[k], 1)],
         ['', '', '% students >= threshold', for (var k = 0; k < n; k++) '${_f(r.pctReaching[k] * 100, 0)}%'],
-      ], widths: _idNameWidths(false), leftCols: 3),
+      ], leftCols: 3),
     ],
   ));
   return doc.save();
@@ -316,6 +368,7 @@ Future<Uint8List> programReportPdf(
   List<ProgramPoRow> prog,
   Map<String, List<double?>> byLevelTerm,
 ) async {
+  _avail = 786;
   await _loadLogo();
   final doc = pw.Document(title: 'Program PO attainment $semesterName', author: st.institution);
   doc.addPage(pw.MultiPage(
@@ -377,6 +430,7 @@ Future<Uint8List> programReportPdf(
 // ---------------------------------------------------------------- batch PO report (semester by semester + 4 years)
 
 Future<Uint8List> batchPoReportPdf(ObeSettings st, BatchPoReport r, {bool includeDrafts = false}) async {
+  _avail = 786;
   await _loadLogo();
   final name = batchLabel(r.batch);
   final doc = pw.Document(title: 'PO attainment $name', author: st.institution);

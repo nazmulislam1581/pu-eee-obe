@@ -238,7 +238,7 @@ List<int> courseResultsWorkbook(Offering o, ObeSettings st, CourseResult r, {Str
     ['Section', o.section],
     ['Course Teacher', o.teacherName],
     ['Status', o.status],
-    ['Batch', batch == null ? (o.hasBatches ? 'All batches' : '-') : batchLabel(batch)],
+    ['Batch', batch == null ? (o.hasBatches ? o.batches.map(batchLabel).join(', ') : '-') : batchLabel(batch)],
     ['Students', r.nStudents],
     ['Competence threshold (%)', st.threshold],
   ]) {
