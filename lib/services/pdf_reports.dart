@@ -39,6 +39,10 @@ const _light = PdfColor.fromInt(0xFFDDEBF7);
 pw.TextStyle get _small => const pw.TextStyle(fontSize: 8);
 pw.TextStyle get _hdr => pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold);
 
+/// Keeps a heading and its (short) table together on one page: moves to the next page instead of splitting.
+pw.Widget _block(List<pw.Widget> children) =>
+    pw.Inseparable(child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: children));
+
 pw.Widget _section(String text) => pw.Container(
       margin: const pw.EdgeInsets.only(top: 10, bottom: 4),
       padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 3),
@@ -180,7 +184,7 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
       _table(['CO', for (var j = 0; j < 12; j++) 'PO${j + 1}'], [
         for (var k = 0; k < n; k++) ['CO${k + 1}', for (var j = 0; j < 12; j++) o.mapping[k][j] == 0 ? '' : '${o.mapping[k][j]}']
       ]),
-      for (var a = 0; a < r.assessments.length; a++) ...[
+      for (var a = 0; a < r.assessments.length; a++) _block([
         _section('${r.assessments[a].name}  (total ${_f(r.assessments[a].total, 1)} marks)'),
         pw.Text(
             t("Bloom's levels: ${[
@@ -201,9 +205,10 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
                   ]
                 : ['CO${k + 1}', '-', '-', '-', 'Not assessed']
         ]),
-      ],
-      _section('Final CO attainment'),
-      _table(['CO', for (final a in r.assessments) a.name, 'Sum', 'Tools', 'CO attainment'], [
+      ]),
+      _block([
+        _section('Final CO attainment'),
+        _table(['CO', for (final a in r.assessments) a.name, 'Sum', 'Tools', 'CO attainment'], [
         for (var k = 0; k < n; k++)
           [
             'CO${k + 1}',
@@ -213,17 +218,20 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
             _f(r.coAttainment[k]),
           ],
         ['Average', for (final _ in r.assessments) '', '', '', _f(r.avgCo)],
+        ]),
+        pw.SizedBox(height: 6),
+        _bars([for (var k = 0; k < n; k++) 'CO${k + 1}'], r.coAttainment),
       ]),
-      pw.SizedBox(height: 6),
-      _bars([for (var k = 0; k < n; k++) 'CO${k + 1}'], r.coAttainment),
-      _section('Course PO attainment = average over mapped COs of (mapping / 3) x CO attainment'),
-      _table(['', for (var j = 0; j < 12; j++) 'PO${j + 1}'], [
-        for (var k = 0; k < n; k++) ['CO${k + 1}', for (var j = 0; j < 12; j++) o.mapping[k][j] == 0 ? '' : _f(r.poCalc[k][j])],
-        ['COs mapped', for (var j = 0; j < 12; j++) '${r.poMappedCos[j]}'],
-        ['PO attainment', for (var j = 0; j < 12; j++) r.poMappedCos[j] == 0 ? '-' : _f(r.poAttainment[j])],
+      _block([
+        _section('Course PO attainment = average over mapped COs of (mapping / 3) x CO attainment'),
+        _table(['', for (var j = 0; j < 12; j++) 'PO${j + 1}'], [
+          for (var k = 0; k < n; k++) ['CO${k + 1}', for (var j = 0; j < 12; j++) o.mapping[k][j] == 0 ? '' : _f(r.poCalc[k][j])],
+          ['COs mapped', for (var j = 0; j < 12; j++) '${r.poMappedCos[j]}'],
+          ['PO attainment', for (var j = 0; j < 12; j++) r.poMappedCos[j] == 0 ? '-' : _f(r.poAttainment[j])],
+        ]),
+        pw.SizedBox(height: 6),
+        _bars([for (var j = 0; j < 12; j++) 'PO${j + 1}'], r.poAttainment, color: const PdfColor.fromInt(0xFFC0504D)),
       ]),
-      pw.SizedBox(height: 6),
-      _bars([for (var j = 0; j < 12; j++) 'PO${j + 1}'], r.poAttainment, color: const PdfColor.fromInt(0xFFC0504D)),
       if (batch == null && o.batches.length > 1) ...[
         _section('Batch-wise comparison (same questions, marks and thresholds; each batch counted separately)'),
         _table(['Batch', 'Students', for (var k = 0; k < n; k++) 'CO${k + 1}', 'Avg CO'], [
