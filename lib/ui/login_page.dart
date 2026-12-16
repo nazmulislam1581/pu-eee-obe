@@ -90,7 +90,7 @@ class _LoginPageState extends State<LoginPage> {
                 padding: const EdgeInsets.all(28),
                 child: AutofillGroup(
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    const Icon(Icons.school, size: 46, color: kBrand),
+                    Image.asset('assets/pu_logo.jpg', height: 84, errorBuilder: (_, __, ___) => const Icon(Icons.school, size: 46, color: kBrand)),
                     const SizedBox(height: 8),
                     const Text('Prime University', textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: kBrand)),
                     const Text('Department of EEE  -  OBE Attainment System', textAlign: TextAlign.center),

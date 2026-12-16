@@ -11,6 +11,7 @@ import 'package:pu_eee_obe/services/pdf_reports.dart';
 
 /// Batch-wise student lists and separate calculation per batch.
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final fixtures = (jsonDecode(File('test/fixtures/workbooks.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
   final curriculum = {
     for (final c in (jsonDecode(File('assets/curriculum.json').readAsStringSync()) as List).cast<Map<String, dynamic>>()) c['code']: c
@@ -324,6 +325,7 @@ void main() {
       final pdf = await batchPoReportPdf(st, r);
       expect(pdf.length, greaterThan(2000));
       expect(String.fromCharCodes(pdf.take(5)), '%PDF-');
+      expect(String.fromCharCodes(pdf).contains('/Subtype/Image') || String.fromCharCodes(pdf).contains('/Subtype /Image'), isTrue, reason: 'the university logo is in the PDF');
       final ex = Excel.decodeBytes(batchPoWorkbook(st, r));
       expect(ex.tables.keys, containsAll(['Cumulative PO', 'By Semester', 'By Level-Term', 'Course PO']));
       final rows = ex.tables['By Semester']!.rows.map((x) => x.first?.value.toString()).toList();

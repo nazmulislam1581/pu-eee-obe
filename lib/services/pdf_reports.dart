@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -90,14 +91,30 @@ pw.Widget _footer(pw.Context ctx, String left) => pw.Container(
       ]),
     );
 
+pw.MemoryImage? _logo;
+
+/// Prime University logo (assets/pu_logo.jpg), put at the left of every report header.
+Future<void> _loadLogo() async {
+  if (_logo != null) return;
+  try {
+    final b = await rootBundle.load('assets/pu_logo.jpg');
+    _logo = pw.MemoryImage(b.buffer.asUint8List(b.offsetInBytes, b.lengthInBytes));
+  } catch (_) {
+    _logo = null; // reports still work without the logo
+  }
+}
+
 pw.Widget _header(ObeSettings st, String right) => pw.Container(
       padding: const pw.EdgeInsets.only(bottom: 4),
       margin: const pw.EdgeInsets.only(bottom: 6),
       decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: _blue, width: 1))),
-      child: pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-        pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-          pw.Text(t(st.institution), style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: _blue)),
-          pw.Text(t(st.department), style: const pw.TextStyle(fontSize: 8, color: _blue)),
+      child: pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, crossAxisAlignment: pw.CrossAxisAlignment.center, children: [
+        pw.Row(children: [
+          if (_logo != null) pw.Padding(padding: const pw.EdgeInsets.only(right: 8), child: pw.Image(_logo!, height: 34)),
+          pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+            pw.Text(t(st.institution), style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: _blue)),
+            pw.Text(t(st.department), style: const pw.TextStyle(fontSize: 8, color: _blue)),
+          ]),
         ]),
         pw.Text(t(right), style: const pw.TextStyle(fontSize: 8)),
       ]),
@@ -107,6 +124,7 @@ pw.Widget _header(ObeSettings st, String right) => pw.Container(
 
 /// [batch]: null = all students; otherwise [r] must be o.compute(st, batch: batch).
 Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {String? batch}) async {
+  await _loadLogo();
   final doc = pw.Document(title: '${o.code} OBE report${batch == null ? '' : ' ${batchLabel(batch)}'}', author: st.institution);
   final n = r.nCo;
   doc.addPage(pw.MultiPage(
@@ -231,6 +249,7 @@ Future<Uint8List> programReportPdf(
   List<ProgramPoRow> prog,
   Map<String, List<double?>> byLevelTerm,
 ) async {
+  await _loadLogo();
   final doc = pw.Document(title: 'Program PO attainment $semesterName', author: st.institution);
   doc.addPage(pw.MultiPage(
     pageFormat: PdfPageFormat.a4.landscape,
@@ -291,6 +310,7 @@ Future<Uint8List> programReportPdf(
 // ---------------------------------------------------------------- batch PO report (semester by semester + 4 years)
 
 Future<Uint8List> batchPoReportPdf(ObeSettings st, BatchPoReport r, {bool includeDrafts = false}) async {
+  await _loadLogo();
   final name = batchLabel(r.batch);
   final doc = pw.Document(title: 'PO attainment $name', author: st.institution);
   String status(ProgramPoRow p) => p.courses == 0 ? 'Not addressed' : (p.average >= st.poTarget ? 'Attained' : 'Not attained');
