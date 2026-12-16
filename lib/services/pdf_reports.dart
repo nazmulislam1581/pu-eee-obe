@@ -91,12 +91,28 @@ pw.Widget _bars(List<String> labels, List<double> values, {double max = 3, PdfCo
   );
 }
 
-pw.Widget _footer(pw.Context ctx, String left) => pw.Container(
+const _courseSigners = ['Course Teacher', 'OBE Committee', 'Head of the Department'];
+const _programSigners = ['Prepared by', 'OBE Committee', 'Head of the Department'];
+
+/// Signature lines + page number at the bottom of EVERY page.
+pw.Widget _footer(pw.Context ctx, String left, {List<String> signers = _courseSigners}) => pw.Container(
       margin: const pw.EdgeInsets.only(top: 6),
-      child: pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-        pw.Text(t(left), style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
-        pw.Text('Page ${ctx.pageNumber} of ${ctx.pagesCount}', style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold)),
-        pw.Text('Generated ${_today()}', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
+      child: pw.Column(children: [
+        pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
+          for (final s in signers)
+            pw.Column(children: [
+              pw.SizedBox(height: 22),
+              pw.Container(width: 140, height: 0.7, color: PdfColors.black),
+              pw.SizedBox(height: 2),
+              pw.Text(t(s), style: const pw.TextStyle(fontSize: 8)),
+            ]),
+        ]),
+        pw.SizedBox(height: 4),
+        pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
+          pw.Text(t(left), style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
+          pw.Text('Page ${ctx.pageNumber} of ${ctx.pagesCount}', style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold)),
+          pw.Text('Generated ${_today()}', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
+        ]),
       ]),
     );
 
@@ -278,15 +294,6 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
         ['', '', 'Class average', for (var k = 0; k < n; k++) _f(r.classAvgPct[k], 1)],
         ['', '', '% students >= threshold', for (var k = 0; k < n; k++) '${_f(r.pctReaching[k] * 100, 0)}%'],
       ], widths: _idNameWidths(false), leftCols: 3),
-      pw.SizedBox(height: 40),
-      pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-        for (final s in ['Course Teacher', 'OBE Committee', 'Head of the Department'])
-          pw.Column(children: [
-            pw.Container(width: 140, height: 0.7, color: PdfColors.black),
-            pw.SizedBox(height: 3),
-            pw.Text(s, style: _small),
-          ]),
-      ]),
     ],
   ));
   return doc.save();
@@ -307,7 +314,7 @@ Future<Uint8List> programReportPdf(
     pageFormat: PdfPageFormat.a4.landscape,
     margin: const pw.EdgeInsets.fromLTRB(28, 22, 28, 22),
     header: (ctx) => _header(st, 'Program PO attainment  |  $semesterName'),
-    footer: (ctx) => _footer(ctx, 'B.Sc. in EEE - OBE program report'),
+    footer: (ctx) => _footer(ctx, 'B.Sc. in EEE - OBE program report', signers: _programSigners),
     build: (ctx) => [
       pw.Text('Program Outcome (PO) Attainment', style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
       pw.Text(t('Courses included: ${included.length}.  Target level: ${_f(st.poTarget, 1)}.'), style: _small),
@@ -370,7 +377,7 @@ Future<Uint8List> batchPoReportPdf(ObeSettings st, BatchPoReport r, {bool includ
     pageFormat: PdfPageFormat.a4.landscape,
     margin: const pw.EdgeInsets.fromLTRB(28, 22, 28, 22),
     header: (ctx) => _header(st, 'PO attainment  |  $name'),
-    footer: (ctx) => _footer(ctx, 'B.Sc. in EEE - $name PO attainment'),
+    footer: (ctx) => _footer(ctx, 'B.Sc. in EEE - $name PO attainment', signers: _programSigners),
     build: (ctx) => [
       pw.Text('Program Outcome (PO) Attainment - $name', style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
       pw.Text(

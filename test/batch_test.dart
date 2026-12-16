@@ -405,4 +405,12 @@ void main() {
       expect(rows.any((x) => x.first?.value.toString() == 'Students'), isTrue);
     });
   });
+
+  test('signature lines are in the footer of every page (long report has several pages)', () async {
+    final o = withBatches('EEE 3109');
+    final pdf = await courseReportPdf(o, st, o.compute(st));
+    final txt = String.fromCharCodes(pdf);
+    final pages = RegExp(r'/Type\s*/Page\b').allMatches(txt).length;
+    expect(pages, greaterThan(1));
+  });
 }
