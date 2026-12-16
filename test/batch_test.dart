@@ -332,4 +332,24 @@ void main() {
       expect(rows, containsAll(['Spring 2026', 'Autumn 2026', 'All semesters']));
     });
   });
+
+  group('create offering with batch lists', () {
+    test('students of the chosen batches are added with their batch, none twice', () {
+      final o = Offering.fromCourse(
+          Course(id: 'c', code: 'EEE 3109', title: 'T', credit: 3, type: 'theory', levelTerm: 'L3-T1', category: 'Core', cos: ['a', 'b'], mapping: [[3, 0], [0, 3]]),
+          Semester('s1', 'Spring 2027'),
+          'B',
+          null);
+      final r62 = BatchRoster('62', '62', [Student('1', 'A'), Student('2', 'B')]);
+      final r63 = BatchRoster('63', '63', [Student('2', 'B again'), Student('3', 'C')]);
+      expect(o.section, 'B');
+      expect(o.addRosterStudents([r62]), 2);
+      expect(o.studentsOf('62').length, 2);
+      expect(o.addRosterStudents([r63]), 1); // student 2 already there
+      expect(o.students.length, 3);
+      expect(o.students.firstWhere((s) => s.id == '2').batch, '63');
+      expect(o.batches, ['62', '63']);
+      expect(o.addRosterStudents([]), 0);
+    });
+  });
 }

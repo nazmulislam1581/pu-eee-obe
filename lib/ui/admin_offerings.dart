@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models.dart';
 import '../services/db.dart';
+import '../engine/obe_engine.dart';
 import 'common.dart';
 import 'offering_page.dart';
 import 'semester_picker.dart';
@@ -155,7 +156,43 @@ class _AdminOfferingsState extends State<AdminOfferings> {
     ]);
   }
 
+  /// Batch lists that have students (kept by the admin in Admin > Batches).
+  Future<List<BatchRoster>> _rosters() async {
+    try {
+      return (await Db.I.batchesOnce()).where((b) => b.students.isNotEmpty).toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Widget _batchPicker(List<BatchRoster> rosters, Set<String> picked, void Function(void Function()) set) {
+    if (rosters.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.only(top: 8),
+        child: Text('No batch student lists yet (Admin > Batches). Students can be added later from the course.',
+            style: TextStyle(fontSize: 12, color: Colors.black54)),
+      );
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 10),
+      const Text('Batch (optional) - its students are added to the offering',
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+      const SizedBox(height: 4),
+      Wrap(spacing: 6, runSpacing: 6, children: [
+        for (final b in rosters)
+          FilterChip(
+            label: Text('${batchLabel(b.name)} (${b.students.length})'),
+            selected: picked.contains(b.id),
+            onSelected: (v) => set(() => v ? picked.add(b.id) : picked.remove(b.id)),
+          ),
+      ]),
+    ]);
+  }
+
   Future<void> _create(BuildContext context, Semester sem, List<Course> courses, List<Staff> staff) async {
+    final rosters = await _rosters();
+    if (!context.mounted) return;
+    final picked = <String>{};
     Course? course;
     Staff? teacher;
     final section = TextEditingController(text: 'A');
@@ -181,6 +218,7 @@ class _AdminOfferingsState extends State<AdminOfferings> {
                 ),
               ),
               TextField(controller: section, decoration: const InputDecoration(labelText: 'Section')),
+              _batchPicker(rosters, picked, set),
               const SizedBox(height: 8),
               DropdownButton<String>(
                 isExpanded: true,
@@ -207,10 +245,15 @@ class _AdminOfferingsState extends State<AdminOfferings> {
     );
     if (ok != true || course == null || !context.mounted) return;
     final o = Offering.fromCourse(course!, sem, section.text.trim().isEmpty ? 'A' : section.text.trim().toUpperCase(), teacher);
-    await busy(context, () => Db.I.createOffering(o), done: 'Offering created.');
+    final n = o.addRosterStudents(rosters.where((b) => picked.contains(b.id)));
+    await busy(context, () => Db.I.createOffering(o),
+        done: n == 0 ? 'Offering created.' : 'Offering created with $n student(s) from the selected batch(es).');
   }
 
   Future<void> _bulk(BuildContext context, Semester sem, List<Course> courses, List<Offering> existing) async {
+    final rosters = await _rosters();
+    if (!context.mounted) return;
+    final picked = <String>{};
     final chosen = <String>{};
     final sections = TextEditingController(text: 'A');
     final ok = await showDialog<bool>(
@@ -233,6 +276,11 @@ class _AdminOfferingsState extends State<AdminOfferings> {
                   ),
               ]),
               TextField(controller: sections, decoration: const InputDecoration(labelText: 'Sections (comma separated, e.g. A, B)')),
+              _batchPicker(rosters, picked, set),
+              if (rosters.isNotEmpty)
+                const Text('The students of the selected batch(es) are added to every offering created here, whatever the section. '
+                    'For a class split into sections, create the sections one by one instead.',
+                    style: TextStyle(fontSize: 11, color: Colors.black54)),
             ]),
           ),
           actions: [
@@ -250,7 +298,9 @@ class _AdminOfferingsState extends State<AdminOfferings> {
       for (final c in courses.where((x) => chosen.contains(x.levelTerm))) {
         for (final s in secs) {
           if (have.contains('${c.id}|$s')) continue;
-          await Db.I.createOffering(Offering.fromCourse(c, sem, s, null));
+          final o = Offering.fromCourse(c, sem, s, null);
+          o.addRosterStudents(rosters.where((b) => picked.contains(b.id)));
+          await Db.I.createOffering(o);
           n++;
         }
       }

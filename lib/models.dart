@@ -155,6 +155,25 @@ class Offering {
   });
 
   bool get isDraft => status == 'draft';
+
+  /// Adds the students of the given batch lists (batch = list name). A student already in the offering keeps
+  /// their marks and only gets the batch. Returns how many new students were added.
+  int addRosterStudents(Iterable<BatchRoster> rosters) {
+    var added = 0;
+    for (final r in rosters) {
+      for (final x in r.students) {
+        final i = students.indexWhere((s) => s.id == x.id);
+        if (i >= 0) {
+          students[i].batch = r.name;
+          if (students[i].name.isEmpty) students[i].name = x.name;
+        } else {
+          students.add(Student(x.id, x.name, r.name));
+          added++;
+        }
+      }
+    }
+    return added;
+  }
   int get nCo => cos.length;
 
   factory Offering.fromCourse(Course c, Semester s, String section, Staff? teacher) => Offering(
