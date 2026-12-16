@@ -6,6 +6,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../batch_po.dart';
 import '../engine/obe_engine.dart';
+import '../grades.dart';
 import '../models.dart';
 
 /// The built-in PDF fonts only cover basic Latin, so typographic characters are replaced.
@@ -60,6 +61,14 @@ pw.Widget _table(List<String> headers, List<List<String>> rows, {Map<int, pw.Tab
       border: pw.TableBorder.all(color: PdfColors.grey500, width: 0.5),
       columnWidths: widths,
     );
+
+/// Sl, Student ID and Name columns fit their content (Intrinsic), the rest share what is left.
+Map<int, pw.TableColumnWidth> _idNameWidths(bool batch) => {
+      0: const pw.IntrinsicColumnWidth(),
+      1: const pw.IntrinsicColumnWidth(),
+      2: const pw.IntrinsicColumnWidth(),
+      if (batch) 3: const pw.IntrinsicColumnWidth(),
+    };
 
 pw.Widget _bars(List<String> labels, List<double> values, {double max = 3, PdfColor color = _blue, double height = 90}) {
   return pw.Container(
@@ -127,6 +136,7 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
   await _loadLogo();
   final doc = pw.Document(title: '${o.code} OBE report${batch == null ? '' : ' ${batchLabel(batch)}'}', author: st.institution);
   final n = r.nCo;
+  final ms = buildMarksSheet(o, [for (final x in r.students) x.student]);
   doc.addPage(pw.MultiPage(
     pageFormat: PdfPageFormat.a4,
     margin: const pw.EdgeInsets.fromLTRB(28, 24, 28, 24),
@@ -210,6 +220,52 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
             [batchLabel(e.$1), for (var j = 0; j < 12; j++) e.$2.poMappedCos[j] == 0 ? '-' : _f(e.$2.poAttainment[j])]
         ]),
       ],
+      _section('Student-wise marks and grade'),
+      pw.Text(
+          t('Grade by percentage of the total marks (${_f(ms.maxTotal, 0)}): A+ 80, A 75, A- 70, B+ 65, B 60, B- 55, C+ 50, C 45, D 40, F below 40. '
+              'Marks not entered count as 0.'),
+          style: _small),
+      pw.SizedBox(height: 3),
+      _table([
+        'Sl',
+        'Student ID',
+        'Name',
+        if (o.hasBatches) 'Batch',
+        for (var a = 0; a < ms.assessmentNames.length; a++) '${ms.assessmentNames[a]}\n(${_f(ms.assessmentMax[a], 0)})',
+        'Total\n(${_f(ms.maxTotal, 0)})',
+        '%',
+        'Grade',
+        'GP',
+      ], [
+        for (var i = 0; i < ms.rows.length; i++)
+          [
+            '${i + 1}',
+            ms.rows[i].student.id,
+            ms.rows[i].student.name,
+            if (o.hasBatches) ms.rows[i].student.batch,
+            for (final m in ms.rows[i].perAssessment) _f(m, 1),
+            _f(ms.rows[i].total, 1),
+            _f(ms.rows[i].pct, 1),
+            ms.rows[i].grade,
+            _f(ms.rows[i].gp),
+          ],
+        [
+          '',
+          '',
+          'Class average',
+          if (o.hasBatches) '',
+          for (var a = 0; a < ms.assessmentNames.length; a++)
+            _f(ms.rows.isEmpty ? 0 : ms.rows.fold(0.0, (x, r) => x + r.perAssessment[a]) / ms.rows.length, 1),
+          _f(ms.avgTotal, 1),
+          _f(ms.classAvgPct, 1),
+          '',
+          '',
+        ],
+      ], widths: _idNameWidths(o.hasBatches), leftCols: 3),
+      pw.SizedBox(height: 4),
+      _table(['Grade', for (final g in kGradeOrder) g], [
+        ['Students', for (final g in kGradeOrder) '${ms.gradeCounts[g]}']
+      ]),
       _section('Student-wise CO achievement (% of the CO marks across all assessments)'),
       _table(['Sl', 'Student ID', 'Name', for (var k = 0; k < n; k++) 'CO${k + 1} %'], [
         for (var i = 0; i < r.students.length; i++)
@@ -221,11 +277,7 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {S
           ],
         ['', '', 'Class average', for (var k = 0; k < n; k++) _f(r.classAvgPct[k], 1)],
         ['', '', '% students >= threshold', for (var k = 0; k < n; k++) '${_f(r.pctReaching[k] * 100, 0)}%'],
-      ], widths: {
-        0: const pw.FixedColumnWidth(22),
-        1: const pw.FixedColumnWidth(62),
-        2: const pw.FlexColumnWidth(3),
-      }, leftCols: 3),
+      ], widths: _idNameWidths(false), leftCols: 3),
       pw.SizedBox(height: 40),
       pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
         for (final s in ['Course Teacher', 'OBE Committee', 'Head of the Department'])

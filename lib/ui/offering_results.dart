@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../engine/obe_engine.dart';
+import '../grades.dart';
 import '../models.dart';
 import 'common.dart';
 
@@ -174,6 +175,7 @@ class ResultsTab extends StatelessWidget {
             ],
           ),
         ),
+      _marksCard(o, r),
       SectionCard(
         title: 'Student-wise CO achievement (% of the CO marks, all assessments)',
         child: SimpleTable(
@@ -223,4 +225,53 @@ class ResultsTab extends StatelessWidget {
           ]),
         ),
       );
+}
+
+Widget _marksCard(Offering o, CourseResult r) {
+  final ms = buildMarksSheet(o, [for (final x in r.students) x.student]);
+  final gradeCol = {
+    'F': Colors.red.shade50,
+  };
+  return SectionCard(
+    title: 'Student-wise marks and grade',
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text(
+        'Grade by percentage of the total marks: A+ 80, A 75, A- 70, B+ 65, B 60, B- 55, C+ 50, C 45, D 40, F below 40. Marks not entered count as 0.',
+        style: TextStyle(fontSize: 12, color: Colors.black54),
+      ),
+      const SizedBox(height: 8),
+      SimpleTable(
+        headers: [
+          'Sl',
+          'Student ID',
+          'Name',
+          if (o.hasBatches) 'Batch',
+          for (var a = 0; a < ms.assessmentNames.length; a++) '${ms.assessmentNames[a]} (${fnum(ms.assessmentMax[a])})',
+          'Total (${fnum(ms.maxTotal)})',
+          '%',
+          'Grade',
+          'GP',
+        ],
+        rows: [
+          for (var i = 0; i < ms.rows.length; i++)
+            [
+              SimpleTable.cell('${i + 1}'),
+              SimpleTable.cell(ms.rows[i].student.id),
+              SimpleTable.cell(ms.rows[i].student.name, align: TextAlign.left),
+              if (o.hasBatches) SimpleTable.cell(ms.rows[i].student.batch),
+              for (final m in ms.rows[i].perAssessment) SimpleTable.cell(f1(m)),
+              SimpleTable.cell(f1(ms.rows[i].total), bold: true),
+              SimpleTable.cell(f1(ms.rows[i].pct)),
+              SimpleTable.cell(ms.rows[i].grade, bold: true, bg: gradeCol[ms.rows[i].grade]),
+              SimpleTable.cell(ms.rows[i].gp.toStringAsFixed(2)),
+            ],
+        ],
+      ),
+      const SizedBox(height: 10),
+      Wrap(spacing: 8, runSpacing: 6, children: [
+        for (final g in kGradeOrder) Chip(label: Text('$g: ${ms.gradeCounts[g]}'), visualDensity: VisualDensity.compact),
+        Chip(label: Text('Class average: ${f1(ms.classAvgPct)}%'), visualDensity: VisualDensity.compact),
+      ]),
+    ]),
+  );
 }

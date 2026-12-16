@@ -5,6 +5,7 @@ import 'package:excel/excel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pu_eee_obe/batch_po.dart';
 import 'package:pu_eee_obe/engine/obe_engine.dart';
+import 'package:pu_eee_obe/grades.dart';
 import 'package:pu_eee_obe/models.dart';
 import 'package:pu_eee_obe/services/excel_io.dart';
 import 'package:pu_eee_obe/services/pdf_reports.dart';
@@ -350,6 +351,58 @@ void main() {
       expect(o.students.firstWhere((s) => s.id == '2').batch, '63');
       expect(o.batches, ['62', '63']);
       expect(o.addRosterStudents([]), 0);
+    });
+  });
+
+  group('marks and grade', () {
+    test('grade scale boundaries', () {
+      expect(gradeFor(100).$1, 'A+');
+      expect(gradeFor(80).$1, 'A+');
+      expect(gradeFor(79.99).$1, 'A');
+      expect(gradeFor(70).$1, 'A-');
+      expect(gradeFor(60).$2, 3.0);
+      expect(gradeFor(40).$1, 'D');
+      expect(gradeFor(39.99), ('F', 0.0));
+      expect(gradeFor(0).$1, 'F');
+    });
+
+    for (final code in ['EEE 3109', 'EEE 3110']) {
+      test('$code: marks sheet totals match the entered marks, per batch too', () {
+        final o = withBatches(code);
+        for (final b in [null, ...o.batches]) {
+          final r = o.compute(st, batch: b);
+          final ms = buildMarksSheet(o, [for (final x in r.students) x.student]);
+          expect(ms.rows.length, r.nStudents);
+          final max = o.assessments.fold(0.0, (a, x) => a + x.totalMarks);
+          expect(ms.maxTotal, closeTo(max, 1e-9));
+          for (final m in ms.rows) {
+            var sum = 0.0;
+            for (final a in o.assessments) {
+              for (var i = 0; i < a.questions.length; i++) {
+                sum += a.mark(m.student.id, i) ?? 0;
+              }
+            }
+            expect(m.total, closeTo(sum, 1e-9));
+            expect(m.pct, closeTo(max == 0 ? 0 : sum / max * 100, 1e-9));
+            expect(m.grade, gradeFor(m.pct).$1);
+            expect(m.perAssessment.length, o.assessments.length);
+          }
+          expect(ms.gradeCounts.values.fold(0, (a, b) => a + b), r.nStudents);
+        }
+      });
+    }
+
+    test('course report PDF and Excel contain the marks and grade for one batch', () async {
+      final o = withBatches('EEE 3109');
+      final r = o.compute(st, batch: '62');
+      final pdf = await courseReportPdf(o, st, r, batch: '62');
+      expect(String.fromCharCodes(pdf.take(5)), '%PDF-');
+      final ex = Excel.decodeBytes(courseResultsWorkbook(o, st, r, batch: '62'));
+      final rows = ex.tables['Marks and Grade']!.rows;
+      expect(rows[1].map((c) => c?.value.toString()).take(4).toList(), ['Sl', 'Student ID', 'Name', 'Batch']);
+      expect(rows.length, greaterThan(r.nStudents + 3));
+      expect(rows[2][3]?.value.toString(), '62');
+      expect(rows.any((x) => x.first?.value.toString() == 'Students'), isTrue);
     });
   });
 }

@@ -5,6 +5,7 @@ import 'package:excel/excel.dart';
 
 import '../batch_po.dart';
 import '../engine/obe_engine.dart';
+import '../grades.dart';
 import '../models.dart';
 
 // ---------------------------------------------------------------- reading helpers
@@ -101,9 +102,30 @@ List<int> _finish(Excel ex, List<String> sheetOrder) {
   for (final name in ex.tables.keys.toList()) {
     if (!sheetOrder.contains(name)) ex.delete(name);
   }
+  for (final name in ex.tables.keys) {
+    _autofit(ex[name]);
+  }
   ex.setDefaultSheet(sheetOrder.first);
   return ex.encode() ?? <int>[];
 }
+
+/// Column widths that fit the content (title rows with a single cell are ignored).
+void _autofit(Sheet sh) {
+  final w = <int, int>{};
+  for (final row in sh.rows) {
+    final filled = row.where((c) => c?.value != null).length;
+    if (filled <= 1) continue;
+    for (var i = 0; i < row.length; i++) {
+      final v = row[i]?.value;
+      if (v == null) continue;
+      final len = v.toString().length;
+      if (len > (w[i] ?? 0)) w[i] = len;
+    }
+  }
+  w.forEach((i, len) => sh.setColumnWidth(i, (len.clamp(5, 60) * 1.15 + 2).toDouble()));
+}
+
+String fnum2(double x) => x == x.roundToDouble() ? x.toInt().toString() : x.toString();
 
 String _r(double x, [int d = 2]) => x.toStringAsFixed(d);
 
@@ -279,7 +301,40 @@ List<int> courseResultsWorkbook(Offering o, ObeSettings st, CourseResult r, {Str
     ]);
   }
 
-  final names = ['Course Information', 'CO Attainment', 'PO Attainment', 'Student CO'];
+  final ms = buildMarksSheet(o, [for (final x in r.students) x.student]);
+  final mg = ex['Marks and Grade'];
+  _row(mg, ['Student-wise marks and grade' + (batch == null ? '' : ' - ${batchLabel(batch)}')]);
+  _row(mg, [
+    'Sl',
+    'Student ID',
+    'Name',
+    'Batch',
+    for (var a = 0; a < ms.assessmentNames.length; a++) '${ms.assessmentNames[a]} (${fnum2(ms.assessmentMax[a])})',
+    'Total (${fnum2(ms.maxTotal)})',
+    '%',
+    'Grade',
+    'GP',
+  ]);
+  for (var i = 0; i < ms.rows.length; i++) {
+    final m = ms.rows[i];
+    _row(mg, [
+      i + 1,
+      m.student.id,
+      m.student.name,
+      m.student.batch,
+      for (final x in m.perAssessment) double.parse(_r(x, 2)),
+      double.parse(_r(m.total, 2)),
+      double.parse(_r(m.pct, 1)),
+      m.grade,
+      m.gp,
+    ]);
+  }
+  _row(mg, []);
+  _row(mg, ['Grade', for (final g in kGradeOrder) g]);
+  _row(mg, ['Students', for (final g in kGradeOrder) ms.gradeCounts[g]]);
+  _row(mg, ['Scale: A+ 80, A 75, A- 70, B+ 65, B 60, B- 55, C+ 50, C 45, D 40, F below 40 (% of total marks). Marks not entered count as 0.']);
+
+  final names = ['Course Information', 'CO Attainment', 'PO Attainment', 'Student CO', 'Marks and Grade'];
   if (batch == null && o.batches.length > 1) {
     final cmp = o.compareBatches(st);
     final b = ex['Batch Comparison'];
