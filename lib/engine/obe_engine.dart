@@ -147,10 +147,25 @@ class Question {
 class Student {
   String id;
   String name;
-  Student(this.id, this.name);
-  Map<String, dynamic> toMap() => {'id': id, 'name': name};
-  factory Student.fromMap(Map<String, dynamic> m) =>
-      Student((m['id'] ?? '').toString().trim(), (m['name'] ?? '').toString());
+  String batch; // e.g. "62"; empty = no batch given
+  Student(this.id, this.name, [this.batch = '']);
+  Map<String, dynamic> toMap() => {'id': id, 'name': name, if (batch.isNotEmpty) 'batch': batch};
+  factory Student.fromMap(Map<String, dynamic> m) => Student(
+        (m['id'] ?? '').toString().trim(),
+        (m['name'] ?? '').toString(),
+        (m['batch'] ?? '').toString().trim(),
+      );
+}
+
+/// Display name of a batch ("" means the student has no batch).
+String batchLabel(String b) => b.isEmpty ? 'No batch' : 'Batch $b';
+
+/// Sorts batches numerically when possible (62 before 100), with "no batch" last.
+int compareBatch(String a, String b) {
+  if (a.isEmpty != b.isEmpty) return a.isEmpty ? 1 : -1;
+  final x = int.tryParse(a), y = int.tryParse(b);
+  if (x != null && y != null) return x.compareTo(y);
+  return a.compareTo(b);
 }
 
 class Assessment {

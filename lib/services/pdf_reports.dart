@@ -104,13 +104,14 @@ pw.Widget _header(ObeSettings st, String right) => pw.Container(
 
 // ---------------------------------------------------------------- course report
 
-Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r) async {
-  final doc = pw.Document(title: '${o.code} OBE report', author: st.institution);
+/// [batch]: null = all students; otherwise [r] must be o.compute(st, batch: batch).
+Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r, {String? batch}) async {
+  final doc = pw.Document(title: '${o.code} OBE report${batch == null ? '' : ' ${batchLabel(batch)}'}', author: st.institution);
   final n = r.nCo;
   doc.addPage(pw.MultiPage(
     pageFormat: PdfPageFormat.a4,
     margin: const pw.EdgeInsets.fromLTRB(28, 24, 28, 24),
-    header: (ctx) => _header(st, '${o.code}  |  Section ${o.section}  |  ${o.semesterName}'),
+    header: (ctx) => _header(st, '${o.code}  |  Section ${o.section}${batch == null ? '' : '  |  ${batchLabel(batch)}'}  |  ${o.semesterName}'),
     footer: (ctx) => _footer(ctx, '${o.code} ${o.title}'),
     build: (ctx) => [
       pw.Text('Course OBE Attainment Report', style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
@@ -121,6 +122,7 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r) as
         ['Level - Term', o.levelTerm],
         ['Semester / Section', '${o.semesterName}  /  ${o.section}'],
         ['Course teacher', o.teacherName.isEmpty ? '-' : o.teacherName],
+        if (batch != null || o.hasBatches) ['Batch', batch == null ? 'All batches' : batchLabel(batch)],
         ['Number of students', '${r.nStudents}'],
         ['Competence threshold', '${_f(st.threshold, 0)}% of the marks of a CO'],
         ['Attainment levels', st.benchmarks.map((b) => '${_f(b.pct, 0)}% students -> level ${b.level}').join(';  ')],
@@ -177,6 +179,18 @@ Future<Uint8List> courseReportPdf(Offering o, ObeSettings st, CourseResult r) as
       ]),
       pw.SizedBox(height: 6),
       _bars([for (var j = 0; j < 12; j++) 'PO${j + 1}'], r.poAttainment, color: const PdfColor.fromInt(0xFFC0504D)),
+      if (batch == null && o.batches.length > 1) ...[
+        _section('Batch-wise comparison (same questions, marks and thresholds; each batch counted separately)'),
+        _table(['Batch', 'Students', for (var k = 0; k < n; k++) 'CO${k + 1}', 'Avg CO'], [
+          for (final e in o.compareBatches(st))
+            [batchLabel(e.$1), '${e.$2.nStudents}', for (var k = 0; k < n; k++) _f(e.$2.coAttainment[k]), _f(e.$2.avgCo)]
+        ]),
+        pw.SizedBox(height: 6),
+        _table(['Batch', for (var j = 0; j < 12; j++) 'PO${j + 1}'], [
+          for (final e in o.compareBatches(st))
+            [batchLabel(e.$1), for (var j = 0; j < 12; j++) e.$2.poMappedCos[j] == 0 ? '-' : _f(e.$2.poAttainment[j])]
+        ]),
+      ],
       _section('Student-wise CO achievement (% of the CO marks across all assessments)'),
       _table(['Sl', 'Student ID', 'Name', for (var k = 0; k < n; k++) 'CO${k + 1} %'], [
         for (var i = 0; i < r.students.length; i++)

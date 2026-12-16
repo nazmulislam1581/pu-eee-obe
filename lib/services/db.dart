@@ -145,7 +145,7 @@ class Db {
 
   /// Saves the teacher's work (students, assessments) together with the computed summary.
   Future<void> saveWork(Offering o, ObeSettings s, String byEmail) {
-    o.results = o.compute(s).toSummaryMap();
+    o.results = o.summary(s);
     return _offerings.doc(o.id).update({
       ...o.teacherWorkMap(),
       'updatedAt': FieldValue.serverTimestamp(),
@@ -154,7 +154,7 @@ class Db {
   }
 
   Future<void> submit(Offering o, ObeSettings s, String byEmail) {
-    o.results = o.compute(s).toSummaryMap();
+    o.results = o.summary(s);
     return _offerings.doc(o.id).update({
       ...o.teacherWorkMap(),
       'status': 'submitted',

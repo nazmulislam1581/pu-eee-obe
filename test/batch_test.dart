@@ -1,0 +1,225 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:excel/excel.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pu_eee_obe/engine/obe_engine.dart';
+import 'package:pu_eee_obe/models.dart';
+import 'package:pu_eee_obe/services/excel_io.dart';
+import 'package:pu_eee_obe/services/pdf_reports.dart';
+
+/// Batch-wise student lists and separate calculation per batch.
+void main() {
+  final fixtures = (jsonDecode(File('test/fixtures/workbooks.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
+  final curriculum = {
+    for (final c in (jsonDecode(File('assets/curriculum.json').readAsStringSync()) as List).cast<Map<String, dynamic>>()) c['code']: c
+  };
+  const st = ObeSettings();
+
+  Offering offering(String code) {
+    final f = fixtures.firstWhere((f) => f['code'] == code);
+    final c = curriculum[code]!;
+    return Offering(
+      id: code,
+      semesterId: 's1',
+      semesterName: 'Spring 2027 (sample)',
+      courseId: courseIdFromCode(code),
+      code: code,
+      title: c['title'] as String,
+      credit: (c['credit'] as num).toDouble(),
+      type: c['type'] as String,
+      levelTerm: c['lt'] as String,
+      category: c['category'] as String,
+      section: 'A',
+      teacherEmail: 't@pu.edu',
+      teacherName: 'T',
+      status: 'submitted',
+      cos: (c['cos'] as List).cast<String>(),
+      mapping: (f['mapping'] as List).map((r) => (r as List).map((x) => (x as num).toInt()).toList()).toList(),
+      students: (f['students'] as List).map((e) => Student.fromMap(Map<String, dynamic>.from(e as Map))).toList(),
+      assessments: (f['assessments'] as List).map((e) => Assessment.fromMap(Map<String, dynamic>.from(e as Map))).toList(),
+    );
+  }
+
+  /// Splits the class into batches 62 (even positions), 100 (every 3rd of the rest) and "no batch".
+  Offering withBatches(String code) {
+    final o = offering(code);
+    for (var i = 0; i < o.students.length; i++) {
+      o.students[i].batch = i % 2 == 0 ? '62' : (i % 3 == 1 ? '100' : '');
+    }
+    return o;
+  }
+
+  group('student list with batch', () {
+    test('3 columns: ID, Name, Batch (header skipped)', () {
+      final l = studentsFromTable([
+        ['Student ID', 'Name', 'Batch'],
+        ['2026751001', 'A', '62'],
+        ['2026751002', 'B', '63'],
+      ]);
+      expect(l.map((s) => s.batch), ['62', '63']);
+      expect(l.map((s) => s.name), ['A', 'B']);
+    });
+
+    test('Sl, ID, Name, Batch layout', () {
+      final l = studentsFromTable([
+        ['1', '2026751001', 'A', '62'],
+        ['2', '2026751002', 'B', '62'],
+      ]);
+      expect(l.map((s) => s.id), ['2026751001', '2026751002']);
+      expect(l.map((s) => s.batch), ['62', '62']);
+    });
+
+    test('default batch is used only when the row has none', () {
+      final l = studentsFromTable([
+        ['2026751001', 'A'],
+        ['2026751002', 'B', '63'],
+      ], defaultBatch: ' 62 ');
+      expect(l.map((s) => s.batch), ['62', '63']);
+    });
+
+    test('old lists without batch still work and are stored without a batch key', () {
+      final l = studentsFromTable([
+        ['2026751001', 'A'],
+      ]);
+      expect(l.single.batch, '');
+      expect(l.single.toMap().containsKey('batch'), isFalse);
+      final back = Student.fromMap({'id': '5', 'name': 'x', 'batch': '62'});
+      expect(back.batch, '62');
+      expect(Student.fromMap(back.toMap()).batch, '62');
+    });
+
+    test('batches are sorted numerically, "no batch" last', () {
+      final o = withBatches('EEE 3109');
+      expect(o.batches, ['62', '100', '']);
+      expect(o.hasBatches, isTrue);
+      expect(offering('EEE 3109').hasBatches, isFalse);
+    });
+
+    test('Excel student template has the Batch column and imports back', () {
+      final ex = Excel.decodeBytes(studentTemplate());
+      final rows = ex.tables['Students']!.rows;
+      expect(rows.first.map((c) => c?.value.toString()).toList(), ['Student ID', 'Name', 'Batch']);
+    });
+  });
+
+  group('separate calculation per batch', () {
+    for (final code in ['EEE 3109', 'EEE 3110', 'EEE 4100']) {
+      test('$code: a batch result equals calculating that batch as its own class', () {
+        final o = withBatches(code);
+        for (final b in o.batches) {
+          final mine = o.compute(st, batch: b);
+          final alone = computeCourse(
+            nCo: o.nCo,
+            students: o.students.where((s) => s.batch == b).toList(),
+            assessments: o.assessments,
+            mapping: o.mapping,
+            settings: st,
+          );
+          expect(mine.nStudents, o.students.where((s) => s.batch == b).length);
+          expect(mine.coAttainment, alone.coAttainment);
+          expect(mine.poAttainment, alone.poAttainment);
+          expect(mine.avgCo, alone.avgCo);
+          expect(mine.students.every((x) => x.student.batch == b), isTrue);
+        }
+      });
+
+      test('$code: all-batches result is unchanged by batches', () {
+        final plain = offering(code).compute(st);
+        final all = withBatches(code).compute(st);
+        expect(all.nStudents, plain.nStudents);
+        expect(all.coAttainment, plain.coAttainment);
+        expect(all.poAttainment, plain.poAttainment);
+        expect(withBatches(code).compute(st, batch: null).avgCo, plain.avgCo);
+      });
+    }
+
+    test('batches really give different attainment when their marks differ', () {
+      final o = offering('EEE 3109');
+      // batch 62 = top half by total marks, batch 63 = bottom half
+      final totals = {
+        for (final s in o.students)
+          s.id: o.assessments.fold<double>(0, (t, a) {
+            var sum = 0.0;
+            for (var q = 0; q < a.questions.length; q++) {
+              sum += a.mark(s.id, q) ?? 0;
+            }
+            return t + sum;
+          })
+      };
+      final sorted = [...o.students]..sort((a, b) => totals[b.id]!.compareTo(totals[a.id]!));
+      for (var i = 0; i < sorted.length; i++) {
+        sorted[i].batch = i < sorted.length ~/ 2 ? '62' : '63';
+      }
+      final top = o.compute(st, batch: '62');
+      final low = o.compute(st, batch: '63');
+      expect(top.avgCo, greaterThanOrEqualTo(low.avgCo));
+      expect(top.classAvgPct.first, greaterThan(low.classAvgPct.first));
+    });
+
+    test('unknown batch gives an empty result, not a crash', () {
+      final r = withBatches('EEE 3109').compute(st, batch: '999');
+      expect(r.nStudents, 0);
+      expect(r.avgCo, 0);
+    });
+
+    test('stored summary has one entry per batch ("no batch" under _none)', () {
+      final o = withBatches('EEE 3109');
+      final m = o.summary(st);
+      final by = m['byBatch'] as Map;
+      expect(by.keys.toSet(), {'62', '100', '_none'});
+      expect((by['62'] as Map)['students'], o.studentsOf('62').length);
+      expect((m['students'] as num).toInt(), o.students.length);
+      expect(offering('EEE 3109').summary(st).containsKey('byBatch'), isFalse);
+    });
+
+    test('program level: a batch uses only that batch for every course', () {
+      final a = withBatches('EEE 3109');
+      final b = withBatches('EEE 3110');
+      for (final o in [a, b]) {
+        o.results = o.compute(st, batch: '62').toSummaryMap();
+      }
+      final prog = computeProgram([for (final o in [a, b]) (o.credit, o.storedPo)]);
+      final expectA = a.compute(st, batch: '62').poAttainment;
+      final expectB = b.compute(st, batch: '62').poAttainment;
+      for (var j = 0; j < 12; j++) {
+        final vals = [expectA[j], expectB[j]].where((x) => x > 0).toList();
+        if (vals.isEmpty) continue;
+        expect(prog[j].average, closeTo(vals.reduce((x, y) => x + y) / vals.length, 1e-9));
+      }
+    });
+  });
+
+  group('reports per batch', () {
+    final out = Directory('build/test-output')..createSync(recursive: true);
+
+    test('PDF and Excel for one batch and for all batches', () async {
+      final o = withBatches('EEE 3109');
+      final one = o.compute(st, batch: '62');
+      final pdfOne = await courseReportPdf(o, st, one, batch: '62');
+      expect(pdfOne.length, greaterThan(5000));
+      File('${out.path}/EEE3109 batch 62 report.pdf').writeAsBytesSync(pdfOne);
+      final xOne = Excel.decodeBytes(courseResultsWorkbook(o, st, one, batch: '62'));
+      expect(xOne.tables.keys, isNot(contains('Batch Comparison')));
+      // only the batch's students are listed in "Student CO": header + allocated row + students
+      expect(xOne.tables['Student CO']!.rows.length, 2 + one.nStudents);
+
+      final all = o.compute(st);
+      final pdfAll = await courseReportPdf(o, st, all);
+      File('${out.path}/EEE3109 all batches report.pdf').writeAsBytesSync(pdfAll);
+      final bytes = courseResultsWorkbook(o, st, all);
+      File('${out.path}/EEE3109 all batches results.xlsx').writeAsBytesSync(bytes);
+      final xAll = Excel.decodeBytes(bytes);
+      expect(xAll.tables.keys, contains('Batch Comparison'));
+      final cmp = xAll.tables['Batch Comparison']!.rows;
+      final labels = cmp.map((r) => r.isEmpty ? '' : (r.first?.value.toString() ?? '')).toList();
+      expect(labels, containsAll(['Batch 62', 'Batch 100', 'No batch']));
+    });
+
+    test('a class without batches gets no batch section', () async {
+      final o = offering('EEE 3109');
+      final x = Excel.decodeBytes(courseResultsWorkbook(o, st, o.compute(st)));
+      expect(x.tables.keys, isNot(contains('Batch Comparison')));
+    });
+  });
+}

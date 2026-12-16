@@ -27,6 +27,7 @@ class _OfferingPageState extends State<OfferingPage> {
   Offering? o;
   String? loadError;
   bool dirty = false;
+  String? batch; // batch shown in Results and used for reports (null = all students)
   bool saving = false;
   DateTime? savedAt;
   Timer? _autosave;
@@ -140,9 +141,10 @@ class _OfferingPageState extends State<OfferingPage> {
 
   Future<void> _pdf({bool print = false}) async {
     final x = o!;
-    final r = x.compute(st);
-    final bytes = await courseReportPdf(x, st, r);
-    final name = '${x.code} Sec ${x.section} OBE report.pdf';
+    final b = _batchOf(x);
+    final r = x.compute(st, batch: b);
+    final bytes = await courseReportPdf(x, st, r, batch: b);
+    final name = '${x.code} Sec ${x.section}${b == null ? '' : ' ${batchLabel(b)}'} OBE report.pdf';
     if (print) {
       await Printing.layoutPdf(onLayout: (_) async => bytes, name: name);
     } else {
@@ -150,10 +152,14 @@ class _OfferingPageState extends State<OfferingPage> {
     }
   }
 
+  /// The selected batch, or null when it no longer exists (students were changed) or is not chosen.
+  String? _batchOf(Offering x) => (batch != null && x.batches.contains(batch)) ? batch : null;
+
   void _excel() {
     final x = o!;
-    final bytes = courseResultsWorkbook(x, st, x.compute(st));
-    downloadBytes(bytes, '${x.code} Sec ${x.section} OBE results.xlsx', kXlsxMime);
+    final b = _batchOf(x);
+    final bytes = courseResultsWorkbook(x, st, x.compute(st, batch: b), batch: b);
+    downloadBytes(bytes, '${x.code} Sec ${x.section}${b == null ? '' : ' ${batchLabel(b)}'} OBE results.xlsx', kXlsxMime);
   }
 
   @override
@@ -201,9 +207,9 @@ class _OfferingPageState extends State<OfferingPage> {
                   }
                 },
                 itemBuilder: (_) => const [
-                  PopupMenuItem(value: 'pdf', child: Text('Download PDF report (A4)')),
-                  PopupMenuItem(value: 'print', child: Text('Print report')),
-                  PopupMenuItem(value: 'xlsx', child: Text('Export results to Excel')),
+                  PopupMenuItem(value: 'pdf', child: Text('Download PDF report (A4) - batch chosen in Results tab')),
+                  PopupMenuItem(value: 'print', child: Text('Print report - batch chosen in Results tab')),
+                  PopupMenuItem(value: 'xlsx', child: Text('Export results to Excel - batch chosen in Results tab')),
                 ],
               ),
               const SizedBox(width: 6),
@@ -219,7 +225,7 @@ class _OfferingPageState extends State<OfferingPage> {
             _overview(x),
             StudentsTab(o: x, canEdit: canEdit, onChanged: markDirty),
             MarksTab(o: x, canEdit: canEdit, onChanged: markDirty),
-            ResultsTab(o: x, settings: st),
+            ResultsTab(o: x, settings: st, batch: _batchOf(x), onBatch: (v) => setState(() => batch = v)),
           ]),
         ),
       ),
@@ -250,13 +256,14 @@ class _OfferingPageState extends State<OfferingPage> {
           _kv('Section', x.section),
           _kv('Teacher', x.teacherName.isEmpty ? '-' : x.teacherName),
           _kv('Students', '${x.students.length}'),
+          if (x.hasBatches) _kv('Batches', x.batches.map((b) => '${batchLabel(b)} (${x.studentsOf(b).length})').join(', ')),
           _kv('Average CO attainment', f2(r.avgCo)),
         ]),
       ),
       SectionCard(
         title: 'Steps',
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('1. Students tab: paste or import the class list (Student ID, Name).'),
+          const Text('1. Students tab: paste or import the class list (Student ID, Name, Batch). Batch is optional; with batches, Results shows each batch separately.'),
           const Text('2. Questions & Marks tab: for each assessment set the questions (marks, CO, Bloom level), then enter marks '
               '(type, paste from Excel, or download the Excel template, fill it and upload it).'),
           const Text('3. Results tab: check CO and PO attainment.'),

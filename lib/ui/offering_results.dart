@@ -7,13 +7,78 @@ import 'common.dart';
 class ResultsTab extends StatelessWidget {
   final Offering o;
   final ObeSettings settings;
-  const ResultsTab({super.key, required this.o, required this.settings});
+  final String? batch; // null = all students
+  final ValueChanged<String?>? onBatch;
+  const ResultsTab({super.key, required this.o, required this.settings, this.batch, this.onBatch});
 
   @override
   Widget build(BuildContext context) {
-    final r = o.compute(settings);
+    final r = o.compute(settings, batch: batch);
     final n = r.nCo;
+    final batches = o.batches;
+    final compare = batch == null && batches.length > 1 ? o.compareBatches(settings) : <(String, CourseResult)>[];
     return ListView(padding: const EdgeInsets.all(16), children: [
+      if (o.hasBatches)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            const Text('Show results for:', style: TextStyle(fontWeight: FontWeight.w600)),
+            ChoiceChip(
+              label: Text('All batches (${o.students.length})'),
+              selected: batch == null,
+              onSelected: (_) => onBatch?.call(null),
+            ),
+            for (final b in batches)
+              ChoiceChip(
+                label: Text('${batchLabel(b)} (${o.studentsOf(b).length})'),
+                selected: batch == b,
+                onSelected: (_) => onBatch?.call(b),
+              ),
+          ]),
+        ),
+      if (batch != null)
+        Card(
+          color: Colors.blue.shade50,
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Text(
+                '${batchLabel(batch!)}: only these ${r.nStudents} student(s) are counted. Questions, marks, threshold and levels are the same as for the whole class. '
+                'PDF and Excel reports (Reports menu) use this batch.'),
+          ),
+        ),
+      if (compare.isNotEmpty)
+        SectionCard(
+          title: 'Batch-wise comparison (each batch calculated separately)',
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('CO attainment by batch', style: TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 6),
+            SimpleTable(
+              headers: ['Batch', 'Students', for (var k = 0; k < n; k++) 'CO${k + 1}', 'Average'],
+              rows: [
+                for (final e in compare)
+                  [
+                    SimpleTable.cell(batchLabel(e.$1), bold: true),
+                    SimpleTable.cell('${e.$2.nStudents}'),
+                    for (var k = 0; k < n; k++) levelCell(e.$2.coAttainment[k], assessed: e.$2.tools[k] > 0),
+                    levelCell(e.$2.avgCo),
+                  ],
+              ],
+            ),
+            const SizedBox(height: 12),
+            const Text('Course PO attainment by batch', style: TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 6),
+            SimpleTable(
+              headers: ['Batch', for (var j = 0; j < 12; j++) 'PO${j + 1}'],
+              rows: [
+                for (final e in compare)
+                  [
+                    SimpleTable.cell(batchLabel(e.$1), bold: true),
+                    for (var j = 0; j < 12; j++) e.$2.poMappedCos[j] == 0 ? SimpleTable.cell('-') : levelCell(e.$2.poAttainment[j]),
+                  ],
+              ],
+            ),
+          ]),
+        ),
       Wrap(spacing: 12, runSpacing: 12, children: [
         _stat('Students', '${r.nStudents}'),
         _stat('Average CO attainment', f2(r.avgCo)),
@@ -112,13 +177,14 @@ class ResultsTab extends StatelessWidget {
       SectionCard(
         title: 'Student-wise CO achievement (% of the CO marks, all assessments)',
         child: SimpleTable(
-          headers: ['Sl', 'Student ID', 'Name', for (var k = 0; k < n; k++) 'CO${k + 1} %'],
+          headers: ['Sl', 'Student ID', 'Name', 'Batch', for (var k = 0; k < n; k++) 'CO${k + 1} %'],
           rows: [
             for (var i = 0; i < r.students.length; i++)
               [
                 SimpleTable.cell('${i + 1}'),
                 SimpleTable.cell(r.students[i].student.id),
                 SimpleTable.cell(r.students[i].student.name, align: TextAlign.left),
+                SimpleTable.cell(r.students[i].student.batch),
                 for (var k = 0; k < n; k++)
                   SimpleTable.cell(
                     r.students[i].pct[k] == null ? '-' : f1(r.students[i].pct[k]!),
@@ -131,12 +197,14 @@ class ResultsTab extends StatelessWidget {
               SimpleTable.cell(''),
               SimpleTable.cell(''),
               SimpleTable.cell('Class average', bold: true),
+              SimpleTable.cell(''),
               for (var k = 0; k < n; k++) SimpleTable.cell(f1(r.classAvgPct[k]), bold: true),
             ],
             [
               SimpleTable.cell(''),
               SimpleTable.cell(''),
               SimpleTable.cell('% students >= threshold', bold: true),
+              SimpleTable.cell(''),
               for (var k = 0; k < n; k++) SimpleTable.cell('${(r.pctReaching[k] * 100).toStringAsFixed(0)}%', bold: true),
             ],
           ],

@@ -19,6 +19,19 @@ class StudentsTab extends StatefulWidget {
 class _StudentsTabState extends State<StudentsTab> {
   Offering get o => widget.o;
   int _version = 0;
+  String? _filter; // batch shown (null = all)
+  final _newBatch = TextEditingController(); // batch given to students that are pasted / imported / added
+
+  @override
+  void dispose() {
+    _newBatch.dispose();
+    super.dispose();
+  }
+
+  List<Student> get _shown {
+    if (_filter != null && !o.batches.contains(_filter)) _filter = null;
+    return o.studentsOf(_filter);
+  }
 
   void _changed() {
     setState(() => _version++);
@@ -31,6 +44,7 @@ class _StudentsTabState extends State<StudentsTab> {
       final i = o.students.indexWhere((x) => x.id == s.id);
       if (i >= 0) {
         if (s.name.isNotEmpty) o.students[i].name = s.name;
+        if (s.batch.isNotEmpty) o.students[i].batch = s.batch;
       } else {
         o.students.add(s);
         added++;
@@ -41,11 +55,11 @@ class _StudentsTabState extends State<StudentsTab> {
 
   Future<void> _paste() async {
     final text = await askText(context, 'Paste student list',
-        label: 'Student ID and Name (copy two columns from Excel and paste here)',
-        hint: '2026751001\tRafiul Hasan\n2026751002\tNusrat Jahan',
+        label: 'Student ID, Name and (optional) Batch - copy the columns from Excel and paste here',
+        hint: '2026751001\tRafiul Hasan\t62\n2026751002\tNusrat Jahan\t62',
         lines: 14);
     if (text == null || text.trim().isEmpty) return;
-    final list = studentsFromTable(parseDelimited(text));
+    final list = studentsFromTable(parseDelimited(text), defaultBatch: _newBatch.text);
     final added = _merge(list);
     _changed();
     if (mounted) snack(context, '$added student(s) added, ${list.length - added} updated.');
@@ -55,7 +69,7 @@ class _StudentsTabState extends State<StudentsTab> {
     try {
       final f = await pickFile(accept: '.xlsx,.csv,.txt');
       if (f == null) return;
-      final list = studentsFromTable(readTable(f.name, f.bytes));
+      final list = studentsFromTable(readTable(f.name, f.bytes), defaultBatch: _newBatch.text);
       if (list.isEmpty) {
         if (mounted) snack(context, 'No students found. Use columns: Student ID, Name.', error: true);
         return;
@@ -71,6 +85,7 @@ class _StudentsTabState extends State<StudentsTab> {
   Future<void> _add() async {
     final id = TextEditingController();
     final name = TextEditingController();
+    final batchC = TextEditingController(text: _newBatch.text.isNotEmpty ? _newBatch.text : (_filter ?? ''));
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -80,6 +95,7 @@ class _StudentsTabState extends State<StudentsTab> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(controller: id, autofocus: true, decoration: const InputDecoration(labelText: 'Student ID')),
             TextField(controller: name, decoration: const InputDecoration(labelText: 'Name')),
+            TextField(controller: batchC, decoration: const InputDecoration(labelText: 'Batch (optional, e.g. 62)')),
           ]),
         ),
         actions: [
@@ -90,7 +106,7 @@ class _StudentsTabState extends State<StudentsTab> {
     );
     if (ok != true) return;
     final list = studentsFromTable([
-      [id.text.trim(), name.text.trim()]
+      [id.text.trim(), name.text.trim(), batchC.text.trim()]
     ]);
     if (list.isEmpty) return;
     if (o.students.any((s) => s.id == list.first.id)) {
@@ -109,6 +125,17 @@ class _StudentsTabState extends State<StudentsTab> {
     _changed();
   }
 
+  Future<void> _setBatch() async {
+    final shown = _shown;
+    final v = await askText(context, 'Set batch',
+        label: 'Batch for the ${shown.length} student(s) shown (leave empty to clear)', hint: '62');
+    if (v == null) return;
+    for (final st in shown) {
+      st.batch = v.trim();
+    }
+    _changed();
+  }
+
   Future<void> _removeAll() async {
     if (!await confirm(context, 'Remove all students?', 'This also deletes all marks entered for them.', ok: 'Remove all', danger: true)) {
       return;
@@ -123,6 +150,8 @@ class _StudentsTabState extends State<StudentsTab> {
   @override
   Widget build(BuildContext context) {
     final ed = widget.canEdit;
+    final shown = _shown;
+    final batches = o.batches;
     return ListView(padding: const EdgeInsets.all(16), children: [
       SectionCard(
         title: 'Students (${o.students.length})',
@@ -138,48 +167,121 @@ class _StudentsTabState extends State<StudentsTab> {
           if (ed && o.students.length > 1)
             TextButton(
               onPressed: () {
-                o.students.sort((a, b) => a.id.compareTo(b.id));
+                o.students.sort((a, b) {
+                  final c = compareBatch(a.batch, b.batch);
+                  return c != 0 ? c : a.id.compareTo(b.id);
+                });
                 _changed();
               },
-              child: const Text('Sort by ID'),
+              child: const Text('Sort by batch, ID'),
             ),
           if (ed && o.students.isNotEmpty)
             TextButton(onPressed: _removeAll, child: Text('Remove all', style: TextStyle(color: Colors.red.shade700))),
         ],
-        child: o.students.isEmpty
-            ? const Padding(
-                padding: EdgeInsets.all(12),
-                child: Text('No students yet. Copy the ID and Name columns from your class list in Excel and use "Paste from Excel".'),
-              )
-            : Column(children: [
-                for (var i = 0; i < o.students.length; i++)
-                  Container(
-                    key: ValueKey('$_version-${o.students[i].id}'),
-                    decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.grey.shade300))),
-                    child: Row(children: [
-                      SizedBox(width: 44, child: Text('${i + 1}', textAlign: TextAlign.center)),
-                      SizedBox(width: 140, child: Text(o.students[i].id, style: const TextStyle(fontWeight: FontWeight.w600))),
-                      Expanded(
-                        child: ed
-                            ? TextFormField(
-                                initialValue: o.students[i].name,
-                                decoration: const InputDecoration(isDense: true, border: InputBorder.none, hintText: 'Name'),
-                                onChanged: (v) {
-                                  o.students[i].name = v;
-                                  widget.onChanged();
-                                },
-                              )
-                            : Padding(padding: const EdgeInsets.all(8), child: Text(o.students[i].name)),
-                      ),
-                      if (ed)
-                        IconButton(
-                          tooltip: 'Remove',
-                          icon: const Icon(Icons.delete_outline, size: 20),
-                          onPressed: () => _remove(o.students[i]),
-                        ),
-                    ]),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (ed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                SizedBox(
+                  width: 250,
+                  child: TextField(
+                    controller: _newBatch,
+                    decoration: const InputDecoration(
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                      labelText: 'Batch for pasted / imported students',
+                      hintText: 'e.g. 62',
+                    ),
                   ),
+                ),
+                const Text(
+                    'Used for rows that have no Batch column. You can also put a Batch column (3rd column) in the list, '
+                    'so one list can contain several batches.',
+                    style: TextStyle(fontSize: 12, color: Colors.black54)),
               ]),
+            ),
+          if (o.students.isNotEmpty && (batches.length > 1 || o.hasBatches))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                const Text('Show:', style: TextStyle(fontWeight: FontWeight.w600)),
+                ChoiceChip(label: Text('All (${o.students.length})'), selected: _filter == null, onSelected: (_) => setState(() => _filter = null)),
+                for (final b in batches)
+                  ChoiceChip(
+                    label: Text('${batchLabel(b)} (${o.studentsOf(b).length})'),
+                    selected: _filter == b,
+                    onSelected: (_) => setState(() => _filter = b),
+                  ),
+                if (ed && shown.isNotEmpty)
+                  TextButton.icon(onPressed: _setBatch, icon: const Icon(Icons.edit, size: 16), label: Text('Set batch of ${shown.length} shown')),
+              ]),
+            )
+          else if (ed && o.students.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: TextButton.icon(onPressed: _setBatch, icon: const Icon(Icons.edit, size: 16), label: const Text('Set batch for all students')),
+            ),
+          if (o.students.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(12),
+              child: Text('No students yet. Copy the ID, Name (and Batch) columns from your class list in Excel and use "Paste from Excel".'),
+            )
+          else
+            Column(children: [
+              Container(
+                color: const Color(0xFFDDEBF7),
+                child: Row(children: [
+                  const SizedBox(width: 44, child: Text('Sl', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w600))),
+                  const SizedBox(width: 140, child: Text('Student ID', style: TextStyle(fontWeight: FontWeight.w600))),
+                  const Expanded(child: Text('Name', style: TextStyle(fontWeight: FontWeight.w600))),
+                  const SizedBox(width: 90, child: Text('Batch', style: TextStyle(fontWeight: FontWeight.w600))),
+                  if (ed) const SizedBox(width: 48),
+                ]),
+              ),
+              for (var i = 0; i < shown.length; i++)
+                Container(
+                  key: ValueKey('$_version-${shown[i].id}'),
+                  decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.grey.shade300))),
+                  child: Row(children: [
+                    SizedBox(width: 44, child: Text('${i + 1}', textAlign: TextAlign.center)),
+                    SizedBox(width: 140, child: Text(shown[i].id, style: const TextStyle(fontWeight: FontWeight.w600))),
+                    Expanded(
+                      child: ed
+                          ? TextFormField(
+                              initialValue: shown[i].name,
+                              decoration: const InputDecoration(isDense: true, border: InputBorder.none, hintText: 'Name'),
+                              onChanged: (v) {
+                                shown[i].name = v;
+                                widget.onChanged();
+                              },
+                            )
+                          : Padding(padding: const EdgeInsets.all(8), child: Text(shown[i].name)),
+                    ),
+                    SizedBox(
+                      width: 90,
+                      child: ed
+                          ? TextFormField(
+                              initialValue: shown[i].batch,
+                              decoration: const InputDecoration(isDense: true, border: InputBorder.none, hintText: '-'),
+                              onChanged: (v) {
+                                shown[i].batch = v.trim();
+                                widget.onChanged();
+                              },
+                              onFieldSubmitted: (_) => _changed(),
+                            )
+                          : Text(shown[i].batch.isEmpty ? '-' : shown[i].batch),
+                    ),
+                    if (ed)
+                      IconButton(
+                        tooltip: 'Remove',
+                        icon: const Icon(Icons.delete_outline, size: 20),
+                        onPressed: () => _remove(shown[i]),
+                      ),
+                  ]),
+                ),
+            ]),
+        ]),
       ),
     ]);
   }

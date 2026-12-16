@@ -19,6 +19,7 @@ class AdminDashboard extends StatefulWidget {
 
 class _AdminDashboardState extends State<AdminDashboard> {
   bool includeDrafts = false;
+  String? batch; // program results for one batch only (null = all students)
 
   ObeSettings get st => widget.session.settings;
 
@@ -44,14 +45,16 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
   Widget _body(BuildContext context, Semester sem, Widget picker, List<Offering> all) {
     // Recompute every offering with the current settings so the dashboard is always consistent.
+    final allBatches = ({for (final o in all) ...o.batches.where((b) => b.isNotEmpty)}.toList()..sort(compareBatch));
+    if (batch != null && !allBatches.contains(batch)) batch = null;
     for (final o in all) {
-      o.results = o.compute(st).toSummaryMap();
+      o.results = o.compute(st, batch: batch).toSummaryMap();
     }
     final counts = {'draft': 0, 'submitted': 0, 'approved': 0};
     for (final o in all) {
       counts[o.status] = (counts[o.status] ?? 0) + 1;
     }
-    final included = all.where((o) => o.status != 'draft' || includeDrafts).where((o) => o.students.isNotEmpty).toList();
+    final included = all.where((o) => o.status != 'draft' || includeDrafts).where((o) => o.studentsOf(batch).isNotEmpty).toList();
     final prog = computeProgram([for (final o in included) (o.credit, o.storedPo)]);
     final byLt = <String, List<double?>>{};
     for (final lt in kLevelTerms) {
@@ -65,6 +68,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
           }()
       ];
     }
+    final repName = batch == null ? sem.name : '${sem.name} - ${batchLabel(batch!)}';
     final attained = [for (var j = 0; j < 12; j++) prog[j].courses > 0 && prog[j].average >= st.poTarget].where((x) => x).length;
 
     return ListView(padding: const EdgeInsets.all(16), children: [
@@ -76,12 +80,18 @@ class _AdminDashboardState extends State<AdminDashboard> {
           selected: includeDrafts,
           onSelected: (v) => setState(() => includeDrafts = v),
         ),
+        if (allBatches.isNotEmpty) ...[
+          const Text('Batch:', style: TextStyle(fontWeight: FontWeight.w600)),
+          ChoiceChip(label: const Text('All batches'), selected: batch == null, onSelected: (_) => setState(() => batch = null)),
+          for (final b in allBatches)
+            ChoiceChip(label: Text(batchLabel(b)), selected: batch == b, onSelected: (_) => setState(() => batch = b)),
+        ],
         FilledButton.tonalIcon(
           onPressed: included.isEmpty
               ? null
               : () => busy(context, () async {
-                    final bytes = await programReportPdf(st, sem.name, included, prog, byLt);
-                    downloadBytes(bytes, 'Program PO attainment ${sem.name}.pdf', 'application/pdf');
+                    final bytes = await programReportPdf(st, repName, included, prog, byLt);
+                    downloadBytes(bytes, 'Program PO attainment $repName.pdf', 'application/pdf');
                   }),
           icon: const Icon(Icons.picture_as_pdf),
           label: const Text('Program report (PDF)'),
@@ -89,7 +99,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
         OutlinedButton.icon(
           onPressed: included.isEmpty
               ? null
-              : () => downloadBytes(programWorkbook(st, sem.name, included, prog), 'Program PO attainment ${sem.name}.xlsx', kXlsxMime),
+              : () => downloadBytes(programWorkbook(st, repName, included, prog), 'Program PO attainment $repName.xlsx', kXlsxMime),
           icon: const Icon(Icons.table_chart),
           label: const Text('Export Excel'),
         ),
@@ -108,9 +118,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
         title: 'Program PO attainment',
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-            includeDrafts
+            '${batch == null ? '' : '${batchLabel(batch!)} only: each course is calculated with the students of this batch. '}'
+            '${includeDrafts
                 ? 'Average of all offerings with students (drafts included).'
-                : 'Average of submitted and approved offerings. Turn on "Include drafts" to see work in progress.',
+                : 'Average of submitted and approved offerings. Turn on "Include drafts" to see work in progress.'}',
             style: const TextStyle(fontSize: 12, color: Colors.black54),
           ),
           const SizedBox(height: 8),

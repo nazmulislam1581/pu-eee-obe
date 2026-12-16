@@ -18,6 +18,7 @@ class MarksTab extends StatefulWidget {
 
 class _MarksTabState extends State<MarksTab> {
   int sel = 0;
+  String? batchFilter; // only students of this batch are listed (null = all)
   int version = 0; // bump to rebuild all text cells after bulk changes
 
   Offering get o => widget.o;
@@ -279,6 +280,8 @@ class _MarksTabState extends State<MarksTab> {
 
   Widget _marksGrid() {
     final ed = widget.canEdit;
+    if (batchFilter != null && !o.batches.contains(batchFilter)) batchFilter = null;
+    final shown = o.studentsOf(batchFilter);
     const wSl = 40.0, wId = 120.0, wName = 200.0, wQ = 74.0, wT = 70.0;
     final width = wSl + wId + wName + wQ * a.questions.length + wT;
     Widget head(String t, double w, {String? sub}) => Container(
@@ -314,7 +317,26 @@ class _MarksTabState extends State<MarksTab> {
           ? const Text('Add students first (Students tab).')
           : a.questions.isEmpty
               ? const Text('Add questions first (question setup above).')
-              : SingleChildScrollView(
+              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (o.hasBatches)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        const Text('Students:', style: TextStyle(fontWeight: FontWeight.w600)),
+                        ChoiceChip(
+                          label: Text('All (${o.students.length})'),
+                          selected: batchFilter == null,
+                          onSelected: (_) => setState(() => batchFilter = null),
+                        ),
+                        for (final b in o.batches)
+                          ChoiceChip(
+                            label: Text('${batchLabel(b)} (${o.studentsOf(b).length})'),
+                            selected: batchFilter == b,
+                            onSelected: (_) => setState(() => batchFilter = b),
+                          ),
+                      ]),
+                    ),
+                  SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: SizedBox(
                     width: width,
@@ -330,14 +352,14 @@ class _MarksTabState extends State<MarksTab> {
                         ]),
                       ),
                       SizedBox(
-                        height: (o.students.length * 40.0).clamp(80.0, 560.0),
+                        height: (shown.length * 40.0).clamp(80.0, 560.0),
                         child: ListView.builder(
-                          itemCount: o.students.length,
+                          itemCount: shown.length,
                           itemExtent: 40,
                           itemBuilder: (context, i) {
-                            final s = o.students[i];
+                            final s = shown[i];
                             return _MarkRow(
-                              key: ValueKey('r$version-$sel-${s.id}'),
+                              key: ValueKey('r$version-$sel-$batchFilter-${s.id}'),
                               index: i,
                               student: s,
                               a: a,
@@ -351,6 +373,7 @@ class _MarksTabState extends State<MarksTab> {
                     ]),
                   ),
                 ),
+                ]),
     );
   }
 

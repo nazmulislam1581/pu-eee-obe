@@ -239,8 +239,28 @@ class Offering {
     );
   }
 
-  CourseResult compute(ObeSettings s) =>
-      computeCourse(nCo: nCo, students: students, assessments: assessments, mapping: mapping, settings: s);
+  /// Distinct batches of the students, sorted ("no batch" last).
+  List<String> get batches => ({for (final s in students) s.batch}.toList()..sort(compareBatch));
+
+  /// True when at least one student has a batch.
+  bool get hasBatches => students.any((s) => s.batch.isNotEmpty);
+
+  /// Students of one batch; null = all students.
+  List<Student> studentsOf(String? batch) => batch == null ? students : students.where((s) => s.batch == batch).toList();
+
+  /// CO / PO attainment. With [batch] only the students of that batch are counted,
+  /// everything else (questions, marks, thresholds, levels) is calculated exactly as for the whole class.
+  CourseResult compute(ObeSettings s, {String? batch}) =>
+      computeCourse(nCo: nCo, students: studentsOf(batch), assessments: assessments, mapping: mapping, settings: s);
+
+  /// One result per batch, in batch order.
+  List<(String, CourseResult)> compareBatches(ObeSettings s) => [for (final b in batches) (b, compute(s, batch: b))];
+
+  /// Summary stored with the offering: whole class, plus one entry per batch.
+  Map<String, dynamic> summary(ObeSettings s) => {
+        ...compute(s).toSummaryMap(),
+        if (hasBatches) 'byBatch': {for (final e in compareBatches(s)) (e.$1.isEmpty ? '_none' : e.$1): e.$2.toSummaryMap()},
+      };
 
   List<double> get storedPo {
     final p = results?['poAttainment'];

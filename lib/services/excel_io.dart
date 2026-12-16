@@ -60,22 +60,25 @@ List<List<String>> parseDelimited(String text) {
   return out;
 }
 
-/// Students from a table with "ID, Name" columns (a header row is skipped automatically).
-List<Student> studentsFromTable(List<List<String>> rows) {
+/// Students from a table with "ID, Name, Batch" columns (Batch is optional; a header row is skipped
+/// automatically). Students without a batch in the table get [defaultBatch].
+List<Student> studentsFromTable(List<List<String>> rows, {String defaultBatch = ''}) {
   final out = <Student>[];
   final seen = <String>{};
   for (final r in rows) {
     if (r.isEmpty) continue;
-    var id = r[0].trim();
-    var name = r.length > 1 ? r[1].trim() : '';
-    // allow "Sl, ID, Name" layouts
+    var off = 0;
+    // allow "Sl, ID, Name, Batch" layouts
     if (r.length > 2 && int.tryParse(r[0].trim()) != null && r[0].trim().length < 4 && r[1].trim().length >= 4) {
-      id = r[1].trim();
-      name = r[2].trim();
+      off = 1;
     }
+    var id = r[off].trim();
+    final name = r.length > off + 1 ? r[off + 1].trim() : '';
+    var batch = r.length > off + 2 ? r[off + 2].trim() : '';
     if (id.isEmpty || id.toLowerCase().contains('id') || id.toLowerCase() == 'sl') continue;
+    if (batch.isEmpty) batch = defaultBatch.trim();
     id = id.replaceAll('.', '').replaceAll('/', '-');
-    if (seen.add(id)) out.add(Student(id, name));
+    if (seen.add(id)) out.add(Student(id, name, batch));
   }
   return out;
 }
@@ -187,14 +190,15 @@ MarksImportReport importMarks(Offering o, Uint8List bytes) {
 List<int> studentTemplate() {
   final ex = _newBook();
   final s = ex['Students'];
-  _row(s, ['Student ID', 'Name']);
-  _row(s, ['2026751001', 'Example Student (delete this row)']);
+  _row(s, ['Student ID', 'Name', 'Batch']);
+  _row(s, ['2026751001', 'Example Student (delete this row)', '62']);
   return _finish(ex, ['Students']);
 }
 
 // ---------------------------------------------------------------- results export
 
-List<int> courseResultsWorkbook(Offering o, ObeSettings st, CourseResult r) {
+/// [batch]: null = all students; otherwise [r] must be the result for that batch (o.compute(st, batch: batch)).
+List<int> courseResultsWorkbook(Offering o, ObeSettings st, CourseResult r, {String? batch}) {
   final ex = _newBook();
   final info = ex['Course Information'];
   _row(info, [st.institution]);
@@ -211,6 +215,7 @@ List<int> courseResultsWorkbook(Offering o, ObeSettings st, CourseResult r) {
     ['Section', o.section],
     ['Course Teacher', o.teacherName],
     ['Status', o.status],
+    ['Batch', batch == null ? (o.hasBatches ? 'All batches' : '-') : batchLabel(batch)],
     ['Students', r.nStudents],
     ['Competence threshold (%)', st.threshold],
   ]) {
@@ -259,26 +264,43 @@ List<int> courseResultsWorkbook(Offering o, ObeSettings st, CourseResult r) {
   _row(po, ['Course PO attainment', for (var j = 0; j < 12; j++) double.parse(_r(r.poAttainment[j], 3))]);
 
   final sc = ex['Student CO'];
-  _row(sc, ['Sl', 'Student ID', 'Name', for (var k = 0; k < r.nCo; k++) 'CO${k + 1} marks', for (var k = 0; k < r.nCo; k++) 'CO${k + 1} %']);
-  _row(sc, ['', '', 'Allocated', for (var k = 0; k < r.nCo; k++) r.allocatedTotal[k], for (var k = 0; k < r.nCo; k++) null]);
+  _row(sc, ['Sl', 'Student ID', 'Name', 'Batch', for (var k = 0; k < r.nCo; k++) 'CO${k + 1} marks', for (var k = 0; k < r.nCo; k++) 'CO${k + 1} %']);
+  _row(sc, ['', '', 'Allocated', '', for (var k = 0; k < r.nCo; k++) r.allocatedTotal[k], for (var k = 0; k < r.nCo; k++) null]);
   for (var i = 0; i < r.students.length; i++) {
     final s = r.students[i];
     _row(sc, [
       i + 1,
       s.student.id,
       s.student.name,
+      s.student.batch,
       for (var k = 0; k < r.nCo; k++) s.total[k],
       for (var k = 0; k < r.nCo; k++) s.pct[k] == null ? null : double.parse(_r(s.pct[k]!, 1)),
     ]);
   }
 
   final names = ['Course Information', 'CO Attainment', 'PO Attainment', 'Student CO'];
+  if (batch == null && o.batches.length > 1) {
+    final cmp = o.compareBatches(st);
+    final b = ex['Batch Comparison'];
+    names.add('Batch Comparison');
+    _row(b, ['CO attainment by batch']);
+    _row(b, ['Batch', 'Students', for (var k = 0; k < o.nCo; k++) 'CO${k + 1}', 'Average CO']);
+    for (final e in cmp) {
+      _row(b, [batchLabel(e.$1), e.$2.nStudents, for (var k = 0; k < o.nCo; k++) e.$2.coAttainment[k], e.$2.avgCo]);
+    }
+    _row(b, []);
+    _row(b, ['Course PO attainment by batch']);
+    _row(b, ['Batch', 'Students', for (var j = 0; j < 12; j++) 'PO${j + 1}']);
+    for (final e in cmp) {
+      _row(b, [batchLabel(e.$1), e.$2.nStudents, for (var j = 0; j < 12; j++) e.$2.poMappedCos[j] == 0 ? null : double.parse(_r(e.$2.poAttainment[j], 3))]);
+    }
+  }
   for (final a in o.assessments) {
     final n = _sheetName('Marks - ${a.name}', names);
     names.add(n);
     final s = ex[n];
     _row(s, ['Student ID', 'Name', for (final q in a.questions) 'Q${q.label}${q.sub} (CO${q.co}, max ${_r(q.max, 1)})', 'Total']);
-    for (final stt in o.students) {
+    for (final stt in o.studentsOf(batch)) {
       final ms = [for (var i = 0; i < a.questions.length; i++) a.mark(stt.id, i)];
       _row(s, [stt.id, stt.name, ...ms, ms.fold<double>(0, (x, y) => x + (y ?? 0))]);
     }
