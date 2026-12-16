@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:excel/excel.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pu_eee_obe/batch_po.dart';
 import 'package:pu_eee_obe/engine/obe_engine.dart';
 import 'package:pu_eee_obe/models.dart';
 import 'package:pu_eee_obe/services/excel_io.dart';
@@ -256,6 +257,77 @@ void main() {
       expect(o.students.length, before + 1);
       expect(o.studentsOf('7').map((s) => s.id), containsAll([roster.students.first.id, 'NEW-1']));
       expect(o.batches, contains('7'));
+    });
+  });
+
+  group('batch PO report (semester by semester and cumulative)', () {
+    Offering inSemester(String code, String sid, String sname) {
+      final o = withBatches(code);
+      return Offering(
+        id: '$code-$sid',
+        semesterId: sid,
+        semesterName: sname,
+        courseId: o.courseId,
+        code: o.code,
+        title: o.title,
+        credit: o.credit,
+        type: o.type,
+        levelTerm: o.levelTerm,
+        category: o.category,
+        section: 'A',
+        teacherEmail: o.teacherEmail,
+        teacherName: o.teacherName,
+        status: 'submitted',
+        cos: o.cos,
+        mapping: o.mapping,
+        students: o.students,
+        assessments: o.assessments,
+      );
+    }
+
+    final sems = [Semester('s1', 'Spring 2026'), Semester('s2', 'Autumn 2026'), Semester('s3', 'Empty')];
+
+    test('per semester equals the program calculation of that semester, cumulative equals all courses together', () {
+      final a = inSemester('EEE 3109', 's1', 'Spring 2026');
+      final b = inSemester('EEE 3110', 's2', 'Autumn 2026');
+      final c = inSemester('EEE 4100', 's2', 'Autumn 2026');
+      final r = buildBatchPoReport(st, '62', sems, [c, a, b]);
+      expect(r.semesters.map((s) => s.semester.id), ['s1', 's2']); // oldest first, empty semester dropped
+      expect(r.semesters[1].offerings.length, 2);
+      for (final s in r.semesters) {
+        final expected = computeProgram([for (final o in s.offerings) (o.credit, o.compute(st, batch: '62').poAttainment)]);
+        for (var j = 0; j < 12; j++) {
+          expect(s.prog[j].average, closeTo(expected[j].average, 1e-9));
+          expect(s.prog[j].courses, expected[j].courses);
+        }
+      }
+      final all = computeProgram([for (final o in [a, b, c]) (o.credit, o.compute(st, batch: '62').poAttainment)]);
+      for (var j = 0; j < 12; j++) {
+        expect(r.cumulative[j].average, closeTo(all[j].average, 1e-9));
+        expect(r.cumulative[j].creditWeighted, closeTo(all[j].creditWeighted, 1e-9));
+      }
+      expect(r.offerings.length, 3);
+    });
+
+    test('drafts are left out unless asked, and a batch with no students gives an empty report', () {
+      final a = inSemester('EEE 3109', 's1', 'Spring 2026')..status = 'draft';
+      expect(buildBatchPoReport(st, '62', sems, [a]).offerings, isEmpty);
+      expect(buildBatchPoReport(st, '62', sems, [a], includeDrafts: true).offerings.length, 1);
+      final b = inSemester('EEE 3109', 's1', 'Spring 2026');
+      final none = buildBatchPoReport(st, '77', sems, [b]);
+      expect(none.offerings, isEmpty);
+      expect(none.semesters, isEmpty);
+    });
+
+    test('PDF and Excel are produced and show the batch and every semester', () async {
+      final r = buildBatchPoReport(st, '62', sems, [inSemester('EEE 3109', 's1', 'Spring 2026'), inSemester('EEE 3110', 's2', 'Autumn 2026')]);
+      final pdf = await batchPoReportPdf(st, r);
+      expect(pdf.length, greaterThan(2000));
+      expect(String.fromCharCodes(pdf.take(5)), '%PDF-');
+      final ex = Excel.decodeBytes(batchPoWorkbook(st, r));
+      expect(ex.tables.keys, containsAll(['Cumulative PO', 'By Semester', 'By Level-Term', 'Course PO']));
+      final rows = ex.tables['By Semester']!.rows.map((x) => x.first?.value.toString()).toList();
+      expect(rows, containsAll(['Spring 2026', 'Autumn 2026', 'All semesters']));
     });
   });
 }

@@ -131,6 +131,9 @@ class Db {
       .snapshots()
       .map((q) => _sortOff(q.docs.map(Offering.fromDoc).toList()));
 
+  /// Every offering of every semester (admin only): used for batch-wise PO reports.
+  Stream<List<Offering>> allOfferings() => _offerings.snapshots().map((q) => _sortOff(q.docs.map(Offering.fromDoc).toList()));
+
   Stream<List<Offering>> offeringsForTeacher(String email) => _offerings
       .where('teacherEmail', isEqualTo: email.toLowerCase())
       .snapshots()

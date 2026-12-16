@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import 'admin_batch_po.dart';
 import 'admin_batches.dart';
 import 'admin_courses.dart';
 import 'admin_dashboard.dart';
@@ -22,6 +23,7 @@ class _AdminHomeState extends State<AdminHome> {
 
   static const _dest = [
     (Icons.insights, 'Dashboard'),
+    (Icons.school, 'Batch PO'),
     (Icons.assignment, 'Offerings'),
     (Icons.menu_book, 'Courses'),
     (Icons.groups, 'Batches'),
@@ -35,11 +37,12 @@ class _AdminHomeState extends State<AdminHome> {
     final s = widget.session;
     final body = switch (idx) {
       0 => AdminDashboard(session: s),
-      1 => AdminOfferings(session: s),
-      2 => AdminCourses(session: s),
-      3 => AdminBatches(session: s),
-      4 => AdminStaff(session: s),
-      5 => AdminSettings(session: s),
+      1 => AdminBatchPo(session: s),
+      2 => AdminOfferings(session: s),
+      3 => AdminCourses(session: s),
+      4 => AdminBatches(session: s),
+      5 => AdminStaff(session: s),
+      6 => AdminSettings(session: s),
       _ => MyCourses(session: s),
     };
     final wide = MediaQuery.of(context).size.width > 900;

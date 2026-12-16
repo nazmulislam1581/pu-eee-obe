@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../batch_po.dart';
 import '../engine/obe_engine.dart';
 import '../models.dart';
 
@@ -281,6 +282,85 @@ Future<Uint8List> programReportPdf(
         2: const pw.FixedColumnWidth(22),
         3: const pw.FlexColumnWidth(2),
       }, leftCols: 4),
+    ],
+  ));
+  return doc.save();
+}
+
+
+// ---------------------------------------------------------------- batch PO report (semester by semester + 4 years)
+
+Future<Uint8List> batchPoReportPdf(ObeSettings st, BatchPoReport r, {bool includeDrafts = false}) async {
+  final name = batchLabel(r.batch);
+  final doc = pw.Document(title: 'PO attainment $name', author: st.institution);
+  String status(ProgramPoRow p) => p.courses == 0 ? 'Not addressed' : (p.average >= st.poTarget ? 'Attained' : 'Not attained');
+  doc.addPage(pw.MultiPage(
+    pageFormat: PdfPageFormat.a4.landscape,
+    margin: const pw.EdgeInsets.fromLTRB(28, 22, 28, 22),
+    header: (ctx) => _header(st, 'PO attainment  |  $name'),
+    footer: (ctx) => _footer(ctx, 'B.Sc. in EEE - $name PO attainment'),
+    build: (ctx) => [
+      pw.Text('Program Outcome (PO) Attainment - $name', style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
+      pw.Text(
+        t('Semesters: ${r.semesters.length}.  Course offerings: ${r.offerings.length}.  Target level: ${_f(st.poTarget, 1)}.  '
+            'POs attained over all semesters: ${r.attained(st.poTarget)} of 12.'
+            '${includeDrafts ? '  Drafts included.' : '  Submitted and approved offerings only.'}'),
+        style: _small,
+      ),
+      pw.Text(t('Every course is calculated with the students of $name only.'), style: _small),
+      _section('Cumulative PO attainment of $name (all semesters)'),
+      pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+        pw.Expanded(
+          flex: 3,
+          child: _table(['PO', 'Program Outcome', 'Courses', 'Average', 'Credit-weighted', 'Status'], [
+            for (var j = 0; j < 12; j++)
+              [
+                'PO${j + 1}',
+                kPoNames[j],
+                '${r.cumulative[j].courses}',
+                _f(r.cumulative[j].average),
+                _f(r.cumulative[j].creditWeighted),
+                status(r.cumulative[j]),
+              ]
+          ], widths: {1: const pw.FlexColumnWidth(3)}, leftCols: 2),
+        ),
+        pw.SizedBox(width: 10),
+        pw.Expanded(flex: 2, child: _bars([for (var j = 0; j < 12; j++) 'PO${j + 1}'], [for (final p in r.cumulative) p.average], height: 140)),
+      ]),
+      _section('PO attainment semester by semester (average of the courses of each semester)'),
+      _table(['Semester', 'Courses', 'Credits', for (var j = 0; j < 12; j++) 'PO${j + 1}'], [
+        for (final s in r.semesters)
+          [
+            s.semester.name,
+            '${s.offerings.length}',
+            _f(s.credits, 1),
+            for (final p in s.prog) p.courses == 0 ? '-' : _f(p.average),
+          ],
+        [
+          'All semesters',
+          '${r.offerings.length}',
+          _f(r.offerings.fold(0.0, (a, o) => a + o.credit), 1),
+          for (final p in r.cumulative) p.courses == 0 ? '-' : _f(p.average),
+        ],
+      ], widths: {0: const pw.FlexColumnWidth(3)}),
+      pw.Text(t('PO attained when the average is at least ${_f(st.poTarget, 1)}. "-" = not addressed in that semester.'), style: _small),
+      if (r.byLevelTerm.isNotEmpty) ...[
+        _section('Average course PO attainment by Level - Term'),
+        _table(['Level - Term', for (var j = 0; j < 12; j++) 'PO${j + 1}'], [
+          for (final e in r.byLevelTerm.entries) [e.key, for (final v in e.value) v == null ? '-' : _f(v)]
+        ]),
+      ],
+      for (final s in r.semesters) ...[
+        _section('${s.semester.name} - course PO attainment'),
+        _table(['Code', 'Title', 'Sec', 'Level-Term', 'Avg CO', for (var j = 0; j < 12; j++) 'PO${j + 1}'], [
+          for (final o in s.offerings)
+            [o.code, o.title, o.section, o.levelTerm, _f(o.storedAvgCo), for (final v in o.storedPo) v == 0 ? '' : _f(v)],
+        ], widths: {
+          0: const pw.FixedColumnWidth(48),
+          1: const pw.FlexColumnWidth(4),
+          2: const pw.FixedColumnWidth(22),
+        }, leftCols: 2),
+      ],
     ],
   ));
   return doc.save();

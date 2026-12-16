@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:excel/excel.dart';
 
+import '../batch_po.dart';
 import '../engine/obe_engine.dart';
 import '../models.dart';
 
@@ -346,4 +347,58 @@ List<int> programWorkbook(ObeSettings st, String semesterName, List<Offering> in
     ]);
   }
   return _finish(ex, ['Program PO Attainment', 'Course PO Attainment']);
+}
+
+
+List<int> batchPoWorkbook(ObeSettings st, BatchPoReport r) {
+  final ex = _newBook();
+  final name = batchLabel(r.batch);
+  final c = ex['Cumulative PO'];
+  _row(c, [st.institution]);
+  _row(c, [st.department]);
+  _row(c, ['PO attainment of $name - all semesters']);
+  _row(c, []);
+  _row(c, ['PO', 'Program Outcome', 'Courses', 'Average attainment', 'Credit-weighted', 'Target', 'Status']);
+  for (var j = 0; j < 12; j++) {
+    final p = r.cumulative[j];
+    _row(c, [
+      'PO${j + 1}',
+      kPoNames[j],
+      p.courses,
+      double.parse(_r(p.average, 3)),
+      double.parse(_r(p.creditWeighted, 3)),
+      st.poTarget,
+      p.courses == 0 ? 'Not addressed' : (p.average >= st.poTarget ? 'Attained' : 'Not attained'),
+    ]);
+  }
+  final s = ex['By Semester'];
+  _row(s, ['PO attainment of $name by semester (average of the courses)']);
+  _row(s, ['Semester', 'Courses', 'Credits', for (var j = 0; j < 12; j++) 'PO${j + 1}']);
+  for (final x in r.semesters) {
+    _row(s, [x.semester.name, x.offerings.length, x.credits, for (final p in x.prog) p.courses == 0 ? null : double.parse(_r(p.average, 3))]);
+  }
+  _row(s, [
+    'All semesters',
+    r.offerings.length,
+    r.offerings.fold(0.0, (a, o) => a + o.credit),
+    for (final p in r.cumulative) p.courses == 0 ? null : double.parse(_r(p.average, 3))
+  ]);
+  final lt = ex['By Level-Term'];
+  _row(lt, ['Level - Term', for (var j = 0; j < 12; j++) 'PO${j + 1}']);
+  for (final e in r.byLevelTerm.entries) {
+    _row(lt, [e.key, for (final v in e.value) v == null ? null : double.parse(_r(v, 3))]);
+  }
+  final co = ex['Course PO'];
+  _row(co, ['Semester', 'Code', 'Title', 'Section', 'Credit', 'Level-Term', 'Teacher', 'Status', 'Avg CO', for (var j = 0; j < 12; j++) 'PO${j + 1}']);
+  for (final x in r.semesters) {
+    for (final o in x.offerings) {
+      final po = o.storedPo;
+      _row(co, [
+        x.semester.name, o.code, o.title, o.section, o.credit, o.levelTerm, o.teacherName, o.status,
+        double.parse(_r(o.storedAvgCo, 3)),
+        for (var j = 0; j < 12; j++) po[j] == 0 ? null : double.parse(_r(po[j], 3)),
+      ]);
+    }
+  }
+  return _finish(ex, ['Cumulative PO', 'By Semester', 'By Level-Term', 'Course PO']);
 }
