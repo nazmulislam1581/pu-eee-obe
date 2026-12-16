@@ -16,6 +16,7 @@ class Db {
   CollectionReference<Map<String, dynamic>> get _courses => fs.collection('courses');
   CollectionReference<Map<String, dynamic>> get _semesters => fs.collection('semesters');
   CollectionReference<Map<String, dynamic>> get _offerings => fs.collection('offerings');
+  CollectionReference<Map<String, dynamic>> get _batches => fs.collection('batches');
   DocumentReference<Map<String, dynamic>> get _settings => fs.collection('settings').doc('global');
 
   // ---------- settings
@@ -104,6 +105,25 @@ class Db {
     if (inBatch > 0) await batch.commit();
     return n;
   }
+
+  // ---------- batches (admin-maintained student lists)
+  List<BatchRoster> _sortBatches(Iterable<BatchRoster> l) => l.toList()..sort((a, b) => compareBatch(a.name, b.name));
+
+  Stream<List<BatchRoster>> batches() =>
+      _batches.snapshots().map((q) => _sortBatches(q.docs.map((d) => BatchRoster.fromMap(d.id, d.data()))));
+
+  Future<List<BatchRoster>> batchesOnce() async =>
+      _sortBatches((await _batches.get()).docs.map((d) => BatchRoster.fromMap(d.id, d.data())));
+
+  Future<bool> batchExists(String id) async => (await _batches.doc(id).get()).exists;
+
+  Future<void> createBatch(BatchRoster b) =>
+      _batches.doc(b.id).set({...b.toMap(), 'createdAt': FieldValue.serverTimestamp(), 'updatedAt': FieldValue.serverTimestamp()});
+
+  Future<void> saveBatch(BatchRoster b) =>
+      _batches.doc(b.id).update({...b.toMap(), 'updatedAt': FieldValue.serverTimestamp()});
+
+  Future<void> deleteBatch(String id) => _batches.doc(id).delete();
 
   // ---------- offerings
   Stream<List<Offering>> offeringsForSemester(String semesterId) => _offerings

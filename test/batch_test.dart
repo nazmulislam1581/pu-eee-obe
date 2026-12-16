@@ -222,4 +222,40 @@ void main() {
       expect(x.tables.keys, isNot(contains('Batch Comparison')));
     });
   });
+
+  group('admin batch lists', () {
+    test('batch id from name', () {
+      expect(batchIdFromName('62'), '62');
+      expect(batchIdFromName(' Spring 62 '), 'spring-62');
+      expect(batchIdFromName('A/B'), 'a-b');
+      expect(batchIdFromName('  '), '');
+    });
+
+    test('roster stores id and name only, and gives every student the batch name when loaded', () {
+      final r = BatchRoster('62', '62', [Student('1', 'A', 'x'), Student('2', 'B')]);
+      final m = r.toMap();
+      expect(m['name'], '62');
+      expect((m['students'] as List).first, {'id': '1', 'name': 'A'});
+      final back = BatchRoster.fromMap('62', m);
+      expect(back.students.map((s) => s.batch), ['62', '62']);
+      expect(back.students.map((s) => s.id), ['1', '2']);
+    });
+
+    test('students copied from rosters into a course keep the batch and are not duplicated', () {
+      final o = withBatches('EEE 3109');
+      final before = o.students.length;
+      final roster = BatchRoster('7', '7', [Student(o.students.first.id, 'same id', '7'), Student('NEW-1', 'New', '7')]);
+      for (final s in roster.students) {
+        final i = o.students.indexWhere((x) => x.id == s.id);
+        if (i >= 0) {
+          o.students[i].batch = s.batch;
+        } else {
+          o.students.add(s);
+        }
+      }
+      expect(o.students.length, before + 1);
+      expect(o.studentsOf('7').map((s) => s.id), containsAll([roster.students.first.id, 'NEW-1']));
+      expect(o.batches, contains('7'));
+    });
+  });
 }

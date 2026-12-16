@@ -110,7 +110,7 @@ await shot(p, '01-login');
 p = await open('&as=admin@pu.edu&pw=' + encodeURIComponent(PW), 'admin');
 await shot(p, '02-admin-dashboard');
 await semantics(p);
-for (const [label, file] of [['Offerings', '03-admin-offerings'], ['Courses', '04-admin-courses'], ['Staff', '05-admin-staff'], ['Settings', '06-admin-settings']]) {
+for (const [label, file] of [['Offerings', '03-admin-offerings'], ['Courses', '04-admin-courses'], ['Batches', '04b-admin-batches'], ['Staff', '05-admin-staff'], ['Settings', '06-admin-settings']]) {
   await click(p, label);
   await shot(p, file);
 }

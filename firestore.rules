@@ -44,6 +44,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Student lists of each batch: the admin maintains them, every staff member can copy from them.
+    match /batches/{id} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
     match /courses/{id} {
       allow read: if isStaff();
       allow write: if isAdmin();

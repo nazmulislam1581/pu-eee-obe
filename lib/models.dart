@@ -270,3 +270,31 @@ class Offering {
 
   double get storedAvgCo => (results?['avgCo'] as num?)?.toDouble() ?? 0;
 }
+
+/// Admin-maintained list of the students of one batch (collection "batches").
+/// Teachers copy students from here into their course offering ("Add from batch list").
+class BatchRoster {
+  final String id;
+  String name; // e.g. "62"
+  List<Student> students;
+  BatchRoster(this.id, this.name, this.students);
+
+  Map<String, dynamic> toMap() => {
+        'name': name,
+        'students': students.map((s) => {'id': s.id, 'name': s.name}).toList(),
+      };
+
+  factory BatchRoster.fromMap(String id, Map<String, dynamic> m) {
+    final name = (m['name'] ?? id).toString();
+    return BatchRoster(
+      id,
+      name,
+      ((m['students'] as List?) ?? [])
+          .map((e) => Student.fromMap(Map<String, dynamic>.from(e as Map))..batch = name)
+          .toList(),
+    );
+  }
+}
+
+/// Document id of a batch: "62" -> "62", "Spring 62" -> "spring-62".
+String batchIdFromName(String name) => name.trim().replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '').toLowerCase();

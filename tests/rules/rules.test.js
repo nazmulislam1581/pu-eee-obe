@@ -39,6 +39,7 @@ beforeEach(async () => {
     await setDoc(doc(db, 'staff', INACTIVE), { name: 'Old', role: 'admin', active: false });
     await setDoc(doc(db, 'settings', 'global'), { threshold: 60 });
     await setDoc(doc(db, 'courses', 'EEE3109'), { code: 'EEE 3109' });
+    await setDoc(doc(db, 'batches', '62'), { name: '62', students: [{ id: '1', name: 'A' }] });
     await setDoc(doc(db, 'offerings', 'o1'), offering(T1));
     await setDoc(doc(db, 'offerings', 'o2'), offering(T2));
     await setDoc(doc(db, 'offerings', 'o3'), offering(T1, 'submitted'));
@@ -134,5 +135,28 @@ describe('admin', () => {
   });
   it('an unverified admin is refused', async () => {
     await assertFails(getDoc(doc(as(ADMIN, false), 'settings', 'global')));
+  });
+});
+
+describe('batch student lists', () => {
+  it('every active staff member can read them', async () => {
+    await assertSucceeds(getDoc(doc(as(T1), 'batches', '62')));
+    await assertSucceeds(getDocs(collection(as(T2), 'batches')));
+    await assertSucceeds(getDoc(doc(as(ADMIN), 'batches', '62')));
+  });
+  it('outsiders, unverified and inactive users cannot read them', async () => {
+    await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), 'batches', '62')));
+    await assertFails(getDoc(doc(as(T1, false), 'batches', '62')));
+    await assertFails(getDoc(doc(as('stranger@gmail.com'), 'batches', '62')));
+    await assertFails(getDoc(doc(as(INACTIVE), 'batches', '62')));
+  });
+  it('only an admin can create, change or delete a batch', async () => {
+    const list = { name: '63', students: [{ id: '9', name: 'Z' }] };
+    await assertSucceeds(setDoc(doc(as(ADMIN), 'batches', '63'), list));
+    await assertSucceeds(updateDoc(doc(as(ADMIN), 'batches', '63'), { students: [] }));
+    await assertSucceeds(deleteDoc(doc(as(ADMIN), 'batches', '63')));
+    await assertFails(setDoc(doc(as(T1), 'batches', '64'), list));
+    await assertFails(updateDoc(doc(as(T1), 'batches', '62'), { students: [] }));
+    await assertFails(deleteDoc(doc(as(T1), 'batches', '62')));
   });
 });

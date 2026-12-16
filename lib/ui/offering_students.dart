@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../engine/obe_engine.dart';
 import '../models.dart';
+import '../services/db.dart';
 import '../services/excel_io.dart';
 import '../services/files.dart';
 import 'common.dart';
@@ -82,6 +83,56 @@ class _StudentsTabState extends State<StudentsTab> {
     }
   }
 
+  Future<void> _fromBatches() async {
+    final List<BatchRoster> all;
+    try {
+      all = (await Db.I.batchesOnce()).where((b) => b.students.isNotEmpty).toList();
+    } catch (e) {
+      if (mounted) snack(context, 'Could not load the batch lists: $e', error: true);
+      return;
+    }
+    if (!mounted) return;
+    if (all.isEmpty) {
+      snack(context, 'No batch student lists yet. The OBE admin can create them in Admin > Batches.', error: true);
+      return;
+    }
+    final picked = <String>{};
+    final chosen = await showDialog<List<BatchRoster>>(
+      context: context,
+      builder: (c) => StatefulBuilder(
+        builder: (c, set) => AlertDialog(
+          title: const Text('Add students from batch lists'),
+          content: SizedBox(
+            width: 420,
+            child: ListView(shrinkWrap: true, children: [
+              const Text('Tick the batch(es) whose students are in this course. Students already in the list keep their marks.',
+                  style: TextStyle(fontSize: 12, color: Colors.black54)),
+              for (final b in all)
+                CheckboxListTile(
+                  value: picked.contains(b.id),
+                  title: Text(batchLabel(b.name)),
+                  subtitle: Text('${b.students.length} student(s)'),
+                  onChanged: (v) => set(() => v == true ? picked.add(b.id) : picked.remove(b.id)),
+                ),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
+            FilledButton(
+              onPressed: picked.isEmpty ? null : () => Navigator.pop(c, [for (final b in all) if (picked.contains(b.id)) b]),
+              child: const Text('Add students'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (chosen == null || chosen.isEmpty) return;
+    final incoming = [for (final b in chosen) for (final x in b.students) Student(x.id, x.name, b.name)];
+    final added = _merge(incoming);
+    _changed();
+    if (mounted) snack(context, '$added student(s) added, ${incoming.length - added} already in the list (batch updated).');
+  }
+
   Future<void> _add() async {
     final id = TextEditingController();
     final name = TextEditingController();
@@ -156,6 +207,7 @@ class _StudentsTabState extends State<StudentsTab> {
       SectionCard(
         title: 'Students (${o.students.length})',
         actions: [
+          if (ed) FilledButton.icon(onPressed: _fromBatches, icon: const Icon(Icons.groups), label: const Text('Add from batch list')),
           if (ed) FilledButton.tonalIcon(onPressed: _paste, icon: const Icon(Icons.content_paste), label: const Text('Paste from Excel')),
           if (ed) OutlinedButton.icon(onPressed: _import, icon: const Icon(Icons.upload_file), label: const Text('Import .xlsx / .csv')),
           if (ed) OutlinedButton.icon(onPressed: _add, icon: const Icon(Icons.person_add), label: const Text('Add one')),
@@ -225,7 +277,7 @@ class _StudentsTabState extends State<StudentsTab> {
           if (o.students.isEmpty)
             const Padding(
               padding: EdgeInsets.all(12),
-              child: Text('No students yet. Copy the ID, Name (and Batch) columns from your class list in Excel and use "Paste from Excel".'),
+              child: Text('No students yet. Use "Add from batch list" (lists kept by the OBE admin), or copy the ID, Name (and Batch) columns from your class list in Excel and use "Paste from Excel".'),
             )
           else
             Column(children: [
