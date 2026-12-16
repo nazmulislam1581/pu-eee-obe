@@ -296,6 +296,7 @@ class CourseResult {
 }
 
 int levelFor(int reached, int nStudents, List<Benchmark> benchmarks) {
+  if (nStudents == 0) return 0; // nobody to measure (for example an empty batch)
   final sorted = [...benchmarks]..sort((a, b) => a.pct.compareTo(b.pct));
   var lv = 0;
   for (final b in sorted) {
