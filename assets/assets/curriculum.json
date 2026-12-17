@@ -1,0 +1,2989 @@
+[
+{
+"code": "PHY 1101",
+"title": "Physics I – Electricity, Magnetism, Heat, and Thermodynamics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T1",
+"category": "Basic Science",
+"cos": [
+"Describe Electromagnetism (electric and magnetic force and field, circuits, induction), conductor, semiconductors and electromagnetic waves, atom, atomic core, nuclear power, ionizing radiation and radioactivity.",
+"Solve problems with moderate mathematical complexity related to Electric and magnetic force and field, electric charge, electric potential, current, voltage and resistance, capacitors, electromagnetic waves in different medium.",
+"Describe laws of thermodynamics, kinetic theory of gases and Solve problems with moderate mathematical complexity related to thermodynamics, kinetic theory of gases"
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+2
+]
+},
+"note": ""
+},
+{
+"code": "PHY 1102",
+"title": "Physics I Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L1-T1",
+"category": "Basic Science",
+"cos": [
+"Explain the relationship between observation and theory and their use in building the basic concepts of electricity, magnetism.",
+"Solve problems using oral and written reasoning skills based on the concepts of electricity, magnetism.",
+"Be skilled to Construct Experiments by an individual or by a group to determine different phenomena regarding Thermal physics etc.",
+"Apply knowledge of the thermodynamics to explain natural physical processes and related technological advances."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+5
+],
+"4": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "ENG 1103",
+"title": "English for Technical Communication",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T1",
+"category": "GED",
+"cos": [
+"Develop presentation skills (focusing on spoken skill)",
+"Develop the ability to use functional language in different situations",
+"Develop effective group discussion strategies",
+"Develop reading, writing, speaking and listening skills by ensuring exposure to different types of learning materials",
+"Apply basic grammar in professional writing"
+],
+"map": {
+"1": [
+10
+],
+"2": [
+10
+],
+"3": [
+9
+],
+"4": [
+10
+],
+"5": [
+10
+]
+},
+"note": ""
+},
+{
+"code": "EEE 1105",
+"title": "Electrical Circuits I",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T1",
+"category": "EEE Core",
+"cos": [
+"Categorize different types of basic concepts and features of fundamental of electrical and electronic components.",
+"Prepare the students for the basic concepts, configurations and properties of electrical circuits and networks",
+"Develop students’ concepts about different network theorems."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 1106",
+"title": "Electrical Circuits I Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L1-T1",
+"category": "EEE Core",
+"cos": [
+"Apply the knowledge of basic electrical components and networks practically.",
+"Analyze the differences between theoretical knowledge with the practical observations",
+"Design different elementary circuit related projects using circuit theorems and components and make a presentation."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+4
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "MAT 1107",
+"title": "Differential and Integral Calculus",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T1",
+"category": "Basic Science",
+"cos": [
+"Write the definition of functions of several variables, and finding their domain, limits and partial derivatives.",
+"Explain continuity, differentiability of functions of several variables, and solve problems using chain rules.",
+"Calculate local and absolute extrema of functions of several variables.",
+"Evaluate double integrals in both Cartesian and polar coordinates and use them to calculate areas of plane regions and volumes of solids.",
+"Test series for convergence using integral, comparison, limit comparison, ratio, root, alternating series tests, and differentiate between the types of convergence.",
+"Write Taylor and McLaurin series and use them to find the series representation of functions."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+1,
+2
+],
+"4": [
+3
+],
+"5": [
+1,
+2
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "ME 1109",
+"title": "Mechanical Engineering Fundamentals",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T1",
+"category": "Interdisciplinary",
+"cos": [
+"Demonstrate knowledge on various energy sources and energy economics",
+"Demonstrate knowledge on various mechanical components in power plants",
+"Demonstrate knowledge on hybrid and electric car technology",
+"Perform basic oral and written technical communication according to the accepted standards of the mechanical engineering community"
+],
+"map": {
+"1": [
+1
+],
+"2": [
+1
+],
+"3": [
+2
+],
+"4": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "CE 1110",
+"title": "Engineering Drawing",
+"credit": 1.5,
+"type": "lab",
+"lt": "L1-T1",
+"category": "Interdisciplinary",
+"cos": [
+"Explain the conventions and the method of engineering drawing.",
+"Interpret engineering drawings using fundamental technical mathematics.",
+"Construct basic and intermediate geometry.",
+"Improve students’ visualization skills so that they can apply this skill in developing new products.",
+"Develop students’ technical communication skill in the form of communicative drawings."
+],
+"map": {
+"1": [
+4
+],
+"2": [
+4
+],
+"3": [
+3
+],
+"4": [
+5
+],
+"5": [
+9
+]
+},
+"note": ""
+},
+{
+"code": "ENG 1200",
+"title": "Developing English Language Skill Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L1-T2",
+"category": "GED",
+"cos": [
+"Develop presentation skills (focusing on speaking skill)",
+"Develop the ability to use functional anguage in different situations",
+"Develop effective group discussion strategies",
+"Develop reading, writing, speaking and listening skills by ensuring exposure to different types of learning materials",
+"Apply basic grammar in professional writing"
+],
+"map": {
+"1": [
+10
+],
+"2": [
+10
+],
+"3": [
+10
+],
+"4": [
+11
+],
+"5": [
+10
+]
+},
+"note": ""
+},
+{
+"code": "PHY 1201",
+"title": "Physics II – Optics, Waves, Oscillation, and Modern Physics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T2",
+"category": "Basic Science",
+"cos": [
+"Describe waves and oscillation, reflection, refraction, interference, diffraction, polarization of light.",
+"Solve problems with moderate mathematical complexity related to propagation of periodic waves and properties of light.",
+"Explain Photo-electric effect, Compton effect, de Broglie wavelength, models of the hydrogen atom and electron configurations, atomic core, binding energy and decay, ionizing radiation, fission and fusion."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "PHY 1202",
+"title": "Physics II Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L1-T2",
+"category": "Basic Science",
+"cos": [
+"Apply knowledge of the waves and Optics to explain natural physical processes and related technological advances.",
+"Be skilled to Construct Experiments by an individual or by a group to determine different phenomena regarding Waves and Oscillations, Optics.",
+"Design experiments and acquire data in order to explore physical principles, effectively communicate results, and critically evaluate related scientific studies on the application of modern physics to modern technology.",
+"Describe the relationship between modern physics and other disciplines such as astronomy and chemistry, and in technology such as lasers and superconductors."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+5
+],
+"3": [
+3,
+5
+],
+"4": [
+4
+]
+},
+"note": ""
+},
+{
+"code": "CSE 1203",
+"title": "Structured Programming Language",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T2",
+"category": "Interdisciplinary",
+"cos": [
+"Explain the fundamental concepts and purpose of computer programming",
+"Identify classes, objects, members of a class and the relationships among them needed for a specific problem.",
+"Develop programming skills with respect to program design and development",
+"Be able to Prepare a report for an experimental work."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "CSE 1204",
+"title": "Structured Programming Language Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L1-T2",
+"category": "Interdisciplinary",
+"cos": [
+"Able to develop programs using the control statements, Arrays and Strings.",
+"Able to solve the memory access problems by using pointers",
+"Able to solve problem using arrays.",
+"Explain about the code reusability with the help of user defined functions and pointers",
+"Able to develop advanced applications using enumerated data types, function pointers and nested structures."
+],
+"map": {
+"1": [
+4
+],
+"2": [
+1,
+4
+],
+"3": [
+2,
+4
+],
+"4": [
+1,
+5
+],
+"5": [
+1,
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 1205",
+"title": "Electrical Circuits II",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T2",
+"category": "EEE Core",
+"cos": [
+"Describe comprehensively explain the theory based underpinning nature of AC and magnetic circuits.",
+"Systematically obtain the equations, charateristics curves, V-I relationship of different circuit elements",
+"The derivation of the transient and steady state responses of RC and RL circuits, describe circuit elements in phasor domain."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 1206",
+"title": "Electrical Circuits II Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L1-T2",
+"category": "EEE Core",
+"cos": [
+"Understanding the RLC circuits and shows expertise in using circuit laws and technique to detect AC parameters (voltage, current, power).",
+"Design real world circuits building on the concepts of resonance, also describe and manipulate frequency responses of passive filter circuits via simulations.",
+"Analyze the steady-state and transient for various constraints of ac circuits and conform the best-case scenario of circuit operation.",
+"Phase circuit and magnetically coupled circuit through simulation and explain their behaviors in actuality."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+4
+],
+"3": [
+1
+],
+"4": [
+4
+]
+},
+"note": ""
+},
+{
+"code": "MAT 1207",
+"title": "Coordinate Geometry and Vector Analysis",
+"credit": 3.0,
+"type": "theory",
+"lt": "L1-T2",
+"category": "Basic Science",
+"cos": [
+"Locate and use information to solve first and second order ordinary differential equations.",
+"Effectively write mathematical solutions in a clear and concise manner",
+"Demonstrate ability to think critically by determining and using appropriate techniques for solving a variety of differential equations.",
+"Apply the knowledge of common numerical methods and how they are used to obtain approximate solutions to otherwise intractable mathematical problems.",
+"Apply numerical methods to obtain approximate solutions to mathematical problems.",
+"Apply numerical methods for various mathematical operations and tasks, such as interpolation, differentiation, integration, the solution of linear and nonlinear equations, and the solution of differential equations."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+1
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2101",
+"title": "Electronic Circuits I",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T1",
+"category": "EEE Core",
+"cos": [
+"Memorize about the basic concepts of different electronic devices like diode, BJT and MOSFET.",
+"Apply the knowledge gained to solve different mathematical problems.",
+"Design various useful systems like rectifier, filter, amplifier etc. using these devices."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2103",
+"title": "Electrical Machines I",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T1",
+"category": "EEE Core",
+"cos": [
+"Calculate and test the efficiency and performance of a transformer in the distribution system.",
+"Compute the performance of DC motors and generators in various modes.",
+"Explain the speed control and starting methods of DC motors for specific purpose."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "CHM 2105",
+"title": "Chemistry",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T1",
+"category": "Basic Science",
+"cos": [
+"Be able to define the different parameter and concepts regarding atomic structure, periodic table and chemical bonding.",
+"Be able to apply different theory on oxidation-reduction and Acid-Base to understand the electronic concept of redox reaction and strength of acid-base.",
+"Be able to understand state of matter and properties of solution to explain the details about the Gas laws and colligative properties.",
+"Explain chemical equilibrium, thermos-chemistry, chemical and ionic equilibria, electro-chemical cells.",
+"Be able to classify organic compounds and explain the mechanism of selective organic reactions."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+1
+],
+"4": [
+4
+],
+"5": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "CHM 2106",
+"title": "Chemistry Lab",
+"credit": 0.75,
+"type": "lab",
+"lt": "L2-T1",
+"category": "Basic Science",
+"cos": [
+"Be able to describe the different parameters regarding acid and base neutralization, titration and quantitative analysis of metals etc. and others key words like primary standard substances, secondary standard substances, molarity, normality, indicator, equivalent weights and so on.",
+"Be able to perform experimentation regarding iodometric and iodometric method, complexometric titration etc.",
+"Be able to measure zinc, ferrous content in water sample by using various titrimetric methods."
+],
+"map": {
+"1": [
+9
+],
+"2": [
+5
+],
+"3": [
+5
+]
+},
+"note": ""
+},
+{
+"code": "MAT 2107",
+"title": "Differential Equations & Numerical Analysis",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T1",
+"category": "Basic Science",
+"cos": [
+"State the differential equations with their various solution methods of the first and higher orders differential equations.",
+"Apply differential equations in different fields of engineering.",
+"Differential operator and operator method, basic theory of linear system in normal form, homogeneous linear system with constant coefficients.",
+"Implement and apply numerical algorithms to solve complex mathematical problems.",
+"Select appropriate methods for specific problems, understand the underlying mathematical concepts, and implement them effectively in computational environments",
+"Apply Arise in different areas of higher mathematics by using numerical differentiation and integration."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+4
+],
+"5": [
+4
+],
+"6": [
+5
+]
+},
+"note": ""
+},
+{
+"code": "HUM 2109",
+"title": "History of Emergence of Bangladesh",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T1",
+"category": "GED",
+"cos": [
+"Explain their homeland, own culture and society.",
+"Analyze and forecast any situation and to apply leadership skills as an efficient professional.",
+"Build up knowledge on historical events and trends, especially over the past centuries that can develop their communication skill and to increase students’ perspective about domestic as well as global affairs.",
+"To enrich critical thinking and general awareness and to awaken patriotism in them in the spirit of liberation war of 1971 and by the inspiration of father of the Bengali nation Bangabandhu Sheikh Mujibur Rahman.",
+"To improve their moral values, intellectual integration and ideology in the spirit of glorious movements and Liberation war 1971."
+],
+"map": {
+"1": [
+12
+],
+"2": [
+12
+],
+"3": [
+9
+],
+"4": [
+12
+],
+"5": [
+8
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2111",
+"title": "Electromagnetic Fields and Waves",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T1",
+"category": "EEE Core",
+"cos": [
+"Analyze static electric and static magnetic field properties of materials.",
+"Evaluate flux density, electrostatic energy, forces, capacitance of different geometries and boundary value problems.",
+"Apply Poisson’ s and Laplace’ s equations in different co-ordinate systems."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2201",
+"title": "Electronic Circuits II",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T2",
+"category": "EEE Core",
+"cos": [
+"Analyze the basic operation of different kinds of op-amp circuit and perform various types of mathematical operations using op-amp.",
+"Analyze various types of filter circuits.",
+"Explain and analyze the operation of class A, B & AB amplifier.",
+"Explain the operations of feedback circuits.",
+"Describe and analyze the properties and function of RC, RL and crystal oscillator."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+4
+],
+"5": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2202",
+"title": "Electronic Circuits Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L2-T2",
+"category": "EEE Core",
+"cos": [
+"Measure and investigate the performance of different digital devices, its characteristics and graphical analysis.",
+"Analyze amplification, Cut-off frequencies, inversion and switching ability of different devices through different circuits.",
+"Design and develop simple circuits of Electronic Devices."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+4
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2203",
+"title": "Electrical Machines II",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T2",
+"category": "EEE Core",
+"cos": [
+"Explain the construction, operating characteristics, and starting methods of Induction Motor and Alternator.",
+"Evaluate the performance of Induction motors and Alternator.",
+"Analyze the AC machines and calculate their efficiency and performance in distribution system."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2204",
+"title": "Electrical Machines Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L2-T2",
+"category": "EEE Core",
+"cos": [
+"Calculate the equivalent circuit parameters of Induction motors using No load test and Blocked rotor test.",
+"Determine the efficiency of three phase Induction motor using load test.",
+"Examine different starting methods of single-phase induction motor.",
+"Analyzing V and inverted V curves of synchronous machine.",
+"Evaluate the effect of increasing load and parallel operation of Alternators."
+],
+"map": {
+"1": [
+3
+],
+"2": [
+2
+],
+"3": [
+1
+],
+"4": [
+4
+],
+"5": [
+4
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2205",
+"title": "Signals & Linear System Analysis",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T2",
+"category": "EEE Core",
+"cos": [
+"Explain mathematical description and representation of continuous and discrete time signals and systems.",
+"Analyze continuous, linear time-invariant systems using state variable and solve the resulting state equations.",
+"Analyze and apply continuous and discrete time signals and systems in the frequency-domain using Fourier and Laplace transforms to solve continuous, linear, time-invariant systems and to obtain transfer functions."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "MAT 2207",
+"title": "Complex Variables and Transform Mathematics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T2",
+"category": "Basic Science",
+"cos": [
+"Explain differentiation and integration of vector valued functions in Cartesian, cylindrical and spherical geometry.",
+"Calculate length, volume and area of objects related to engineering study by using vector.",
+"Deduce the equation of bisectors between the pair of straight lines.",
+"Apply the basics of coordinate geometry for axis transformation.",
+"Explain Gradient of a scalar function, Divergence and curl of a vector function.",
+"State and explain Divergence theorem, Stoke’s theorem, Green’s theorem and Gauss’s Theorem."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+3
+],
+"5": [
+4
+],
+"6": [
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 2209",
+"title": "Engineering Professional Ethics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T2",
+"category": "EEE Core",
+"cos": [
+"Analyze the Fundamental Concepts of Ethics",
+"Apply Ethical Frameworks to Engineering Dilemmas",
+"Analyze the Impact of Engineering Decisions on Society",
+"Estimate Ethical Leadership and Professional Responsibility.",
+"Communicate Ethical Principles Effectively."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+6
+],
+"5": [
+4
+]
+},
+"note": ""
+},
+{
+"code": "ACT 2211",
+"title": "Financial and Managerial Accounting",
+"credit": 3.0,
+"type": "theory",
+"lt": "L2-T2",
+"category": "GED",
+"cos": [
+"Understand the concepts of accounting and its conceptual framework.",
+"Define different types of accounts, analyze transactions, and prepare journal, ledger and trial balance.",
+"Understand the steps of the accounting cycle and accounting for merchandise operations, preparation of worksheets and financial statements.",
+"Evaluate the financial performance of an organization using these reports..",
+"Understand and interpret the accounting reports and other accounting tools that can improve decision-making and create value for company shareholders.",
+"Define cost drivers to calculate cost behavior; Use cost-volume-profit analysis in decision making and problem-solving.",
+"Describe the benefits of budgets; set up and use a master budget; Set up and use flexible budgets."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+2
+],
+"5": [
+5
+],
+"6": [
+4
+],
+"7": [
+6
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3100",
+"title": "Electrical Services Design Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Analyze electrical power demand in a building based on customer needs.",
+"Design electrical wiring complete layout including fitting, fixture, switchboard and distribution board subject to specifications and constraints considering applicable standards and codes",
+"Design electrical building service systems subject to specifications and constraints considering applicable standards and codes"
+],
+"map": {
+"1": [
+2
+],
+"2": [
+3,
+5,
+9,
+10
+],
+"3": [
+3,
+10
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3101",
+"title": "Communication Theory I",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Analyze the impact of noise and interference on communication system.",
+"Analyze different types of analog and digital modulation techniques used in wireless communication systems.",
+"Evaluate modulation index, constellation diagram, bandwidth and power requirements for various analog and digital modulation techniques."
+],
+"map": {
+"1": [
+2
+],
+"2": [
+2
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3102",
+"title": "Communication Theory Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Analyze basic theories of analog and digital communication system in practical.",
+"Construct the circuits of different modulation and demodulation schemes and explain their working",
+"Design digital modulation techniques by using circuits and MATLAB tools (Simulink)"
+],
+"map": {
+"1": [
+4
+],
+"2": [
+4
+],
+"3": [
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3103",
+"title": "Digital Electronics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Explain the structure of various number systems and its application in digital design.",
+"Apply Boolean function for simplification.",
+"Design various combinational and sequential circuits.",
+"Investigate the timing circuit and their operation."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+4
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3104",
+"title": "Digital Electronics Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Identify different basics of gates.",
+"Construct basic combinational circuits and verify their functionalities.",
+"Apply the design procedures to design basic sequential circuits.",
+"Analyze the operations of counters and shift register.",
+"Design the basic digital circuits and to verify their operation."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+3
+],
+"4": [
+4
+],
+"5": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3105",
+"title": "Electrical Properties of Materials",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Analyze crystal structures, classical and quantum theory of semiconductor, modern theory of metals and magnetic properties of materials.",
+"Apply Bravais Lattice and Miller Indices, Matthiessen’s rule, Schrodinger’s equation for solving different aspect.",
+"Evaluate lattice and basis, Fermi energy and average energy of electrons, classical and quantum mechanical calculation of specific heat and density of states.",
+"Analyze wave nature of electrons, temperature dependency of metal resistivity and behaviour of Type I and Type II superconductors."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+2
+],
+"4": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "MAT 3107",
+"title": "Linear Algebra and Matrix Analysis",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T1",
+"category": "Basic Science",
+"cos": [
+"Solve systems of linear equations using multiple methods, including Gaussian elimination and matrix inversion",
+"Calculate matrix operations, including inverses and determinants",
+"Explain the concepts of vector space and subspace",
+"Explain linear independence, span, and basis",
+"Determine eigenvalues and eigenvectors and solve eigenvalue problems",
+"Apply principles of matrix algebra to linear transformations"
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3109",
+"title": "Measurement and Instrumentation",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Evaluate electrical quantity like current, voltage, power and energy.",
+"Analyze non-electrical quantities like temperature, pressure, flow, level, force and torque.",
+"Analyze the basic operating principle of measurement devices."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+3
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3110",
+"title": "Measurement and Instrumentation Lab",
+"credit": 0.75,
+"type": "lab",
+"lt": "L3-T1",
+"category": "EEE Core",
+"cos": [
+"Explain the performance of different electrical devices, its characteristics and graphical analysis.",
+"Examine conversion, modification and tuning of different devices through different circuits",
+"Design and develop simple electrical instruments."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+4
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3201",
+"title": "Power System I",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Apply different instruments and methods for controlling power flow.",
+"Compute an efficient and healthy system can be maintained by taking care of stability.",
+"Illustrate different types of method used to determine fault current and how to take care of that fault."
+],
+"map": {
+"1": [
+4
+],
+"2": [
+2
+],
+"3": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3203",
+"title": "Industrial and Power Electronics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Explain the construction and working of different semiconductor switches and their selection based on the application needed.",
+"Analyze various power electronic converter for real time application like rectifier, AC voltage controller, and inverter.",
+"Identify the most important design parameters on the planning and use of power electronic converters in the various sectors.",
+"Construct a simplified rectifier/voltage controller/ inverter circuit."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+4
+],
+"3": [
+1
+],
+"4": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3204",
+"title": "Industrial and Power Electronics Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Apply the theoretical idea of power electronic devices to small practical systems to understand the operation of that system.",
+"Design prototype of different converters by working in collaboration.",
+"Investigate the concept of triggering on different types of converters."
+],
+"map": {
+"1": [
+2
+],
+"2": [
+1
+],
+"3": [
+4
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3205",
+"title": "Microprocessor and Interfacing",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Identify the basic architecture of microprocessors and relation between various internal blocks inside any microprocessor.",
+"Interrelate Intel 8086 microprocessor and programming in assembly language to perform machine dependent programming.",
+"Solve any mathematical operation to handle with 8086 instructions set and ability to utilize it in programming and to interface various I/O or memory devices to the microprocessor.",
+"Differentiate between classical embedded system and programmable interfacing; distinguish between the features and design, implementation and performance analysis of embedded systems."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+1
+],
+"3": [
+3
+],
+"4": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3206",
+"title": "Microprocessor and Interfacing Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Recognize basic components inside Intel 8086 microprocessor and relation between various internal blocks inside any microprocessor.",
+"Interpret intel 8086 microprocessor registers and programming in assembly language to perform machine dependent programming",
+"Apply mathematical operations to handle with 8086 instruction set and ability to utilize it in programming and to interface various I/O or memory devices to the microprocessor",
+"Developing communication between I/O and memory devices with microprocessor and thereby successfully accomplish error estimation, execution, signal conditioning/ conversion, automatic processing and finally transmission of data with various communication protocol"
+],
+"map": {
+"1": [
+3
+],
+"2": [
+3
+],
+"3": [
+1,
+4
+],
+"4": [
+1,
+3,
+4,
+9
+]
+},
+"note": ""
+},
+{
+"code": "MAT 3207",
+"title": "Statistics and Probability",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T2",
+"category": "Basic Science",
+"cos": [
+"Proficient in collecting, organizing, and analyzing data using a variety of statistical methods.",
+"Calculate probabilities by applying probability laws and theoretical results.",
+"Understand probability distributions and functions to apply them into various engineering applications.",
+"Interpret the raw data and perform statistical inference in several circumstances and interpret the results in the practical field.",
+"Apply the appropriate statistical techniques to draw meaningful insights from data, demonstrating their ability to work with real-world datasets effectively.",
+"Perform different estimation techniques and hypothesis tests to obtain statistically meaningful data."
+],
+"map": {
+"1": [
+5
+],
+"2": [
+5,
+6
+],
+"3": [
+5,
+6
+],
+"4": [
+5,
+6
+],
+"5": [
+5,
+6
+],
+"6": [
+5,
+6
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3209",
+"title": "Digital Signal Processing",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Analyze the knowledge of impulse response, difference equation, transient and steady state response to solve mathematical transformations.",
+"Apply techniques in time and transform domains to the analysis and design of discrete-time systems.",
+"Calculate circular, auto and cross correlation.",
+"Design FIR and IIR filters to meet specific magnitude and phase requirements."
+],
+"map": {
+"1": [
+2
+],
+"2": [
+4
+],
+"3": [
+2
+],
+"4": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3210",
+"title": "Digital Signal Processing Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Understand different digital signal processing algorithms and use programming software to implement them.",
+"Compare theoretical and experimental results of digital signal processing algorithms",
+"Design digital filters and systems such that specified performance characteristics are attained and demonstrate effective individual and team working skills",
+"Demonstrate application of ethical principles and practices in the project, and evaluate peer team members ethically"
+],
+"map": {
+"1": [
+1,
+5
+],
+"2": [
+4
+],
+"3": [
+3,
+9
+],
+"4": [
+8
+]
+},
+"note": ""
+},
+{
+"code": "EEE 3211",
+"title": "Industrial and Operations Management",
+"credit": 3.0,
+"type": "theory",
+"lt": "L3-T2",
+"category": "EEE Core",
+"cos": [
+"Illustrate the significance of leadership, strategic planning, and management control roles within an industrial organization.",
+"Establish a connection between operations and other business sectors within an organization",
+"Utilize operational knowledge to address issues pertinent to employees in the manufacturing and service sectors.",
+"Quantitatively evaluate an organization’s performance using fundamental accounting tools and methods."
+],
+"map": {
+"1": [
+9
+],
+"2": [
+3
+],
+"3": [
+2
+],
+"4": [
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4100",
+"title": "Capstone Project I",
+"credit": 1.5,
+"type": "project",
+"lt": "L4-T1",
+"category": "Capstone & Attachment",
+"cos": [
+"Provide students opportunity to apply & integrate their previously acquired engineering knowledge to the solution of engineering problem",
+"Enhance student’s creativity in analyzing and solving complex and possibly real- world engineering problems.",
+"Train students with skills on systematic design and development process and documentation to solve the engineering project",
+"Prepare student to develop and enhance self-learning ability.",
+"Prepare students experience of engineering project development that will be useful in their industrial careers",
+"Aware students regarding professional practices, norms, and ethical responsibilities in regard to designing engineering solution",
+"Prepare students to understand and evaluate the impact of engineering solutions to society, health, safety, reliability, legal, cultural social.",
+"Prepare students to understand and evaluate the sustainability and impact of engineering solution towards environment",
+"Create an environment to promote team approach in engineering problem solving",
+"Develop communication skill among students through complex activities, technical report writing, oral presentations etc."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2,
+4
+],
+"3": [
+3
+],
+"4": [
+5
+],
+"5": [
+11
+],
+"6": [
+8
+],
+"7": [
+6
+],
+"8": [
+7
+],
+"9": [
+9
+],
+"10": [
+10
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4101",
+"title": "Communication Theory II",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4-T1",
+"category": "EEE Core",
+"cos": [
+"Analyze the impact of noise and interference on communication system.",
+"Analyze different types of analog and digital modulation techniques used in wireless communication systems.",
+"Evaluate modulation index, constellation diagram, bandwidth and power requirements for various analog and digital modulation Techniques."
+],
+"map": {
+"1": [
+2
+],
+"2": [
+2
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4103",
+"title": "Power System II",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4-T1",
+"category": "EEE Core",
+"cos": [
+"Apply different instruments and methods for controlling power flow.",
+"Compute an efficient and healthy system can be maintained by taking care of stability.",
+"Illustrate different types of method used to determine fault current and how to take care of that fault."
+],
+"map": {
+"1": [
+4
+],
+"2": [
+2
+],
+"3": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4104",
+"title": "Power System Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L4-T1",
+"category": "EEE Core",
+"cos": [
+"Solving simple to complicated mathematical problem using MATLAB programming.",
+"Design generalized MATLAB programs for constructing bus admittance and bus impedance matrix from line parameters.",
+"Find fault current for different types of faults in a power system using MATLAB programming.",
+"Develop generalized MATLAB program for finding load flow solutions using various methods and use it later."
+],
+"map": {
+"1": [
+6
+],
+"2": [
+2
+],
+"3": [
+5
+],
+"4": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4105",
+"title": "Control Systems",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4-T1",
+"category": "EEE Core",
+"cos": [
+"Analyze any system in Laplace domain to illustrate different specification of the system using transfer function concept.",
+"Interpret different physical and mechanical systems in terms of electrical system to construct equivalent electrical models for analysis.",
+"Evaluate different types of analysis in frequency domain to explain the nature of stability of the system.",
+"Identify the needs of different types of controllers and compensator to ascertain the required dynamic response from the system."
+],
+"map": {
+"1": [
+4
+],
+"2": [
+1
+],
+"3": [
+2
+],
+"4": [
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4106",
+"title": "Control Systems Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L4-T1",
+"category": "EEE Core",
+"cos": [
+"Design and develop different physical systems.",
+"Analyze the output response of different physical systems.",
+"Determine the stability of different physical systems.",
+"Design and implement PID controller for any applications."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+4
+],
+"3": [
+2
+],
+"4": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4107",
+"title": "Solid State Devices",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4-T1",
+"category": "EEE Core",
+"cos": [
+"To be familiarized with different instruments and methods of controlling power flow.",
+"Explain the basic knowledge about the band structure of semiconductor devices.",
+"Analyze the inner working of semiconductor p-n diodes, Schottky barrier diodes and new semiconductor devices.",
+"Explain the scattering theories and mechanisms in different semiconductor materials",
+"Explain different carrier transport models in semiconductor devices"
+],
+"map": {
+"1": [
+1
+],
+"2": [
+3
+],
+"3": [
+2
+],
+"4": [
+1
+],
+"5": [
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4200",
+"title": "Capstone Project II",
+"credit": 3.0,
+"type": "project",
+"lt": "L4-T2",
+"category": "Capstone & Attachment",
+"cos": [
+"Provide students opportunity to apply & integrate their previously acquired engineering knowledge to the solution of engineering problem",
+"Enhance student’s creativity in analyzing and solving complex and possibly real- world engineering problems.",
+"Train students with skills on systematic design and development process and documentation to solve the engineering project",
+"Prepare student to develop and enhance self-learning ability.",
+"Prepare students experience of engineering project development that will be useful in their industrial careers",
+"Aware students regarding professional practices, norms, and ethical responsibilities in regard to designing engineering solution",
+"Prepare students to understand and evaluate the impact of engineering solutions to society, health, safety, reliability, legal, cultural social.",
+"Prepare students to understand and evaluate the sustainability and impact of engineering solution towards environment",
+"Create an environment to promote team approach in engineering problem solving",
+"Develop communication skill among students through complex activities, technical report writing, oral presentations etc."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2,
+4
+],
+"3": [
+3
+],
+"4": [
+5
+],
+"5": [
+11
+],
+"6": [
+8
+],
+"7": [
+6
+],
+"8": [
+7
+],
+"9": [
+9
+],
+"10": [
+10
+]
+},
+"note": "COs copied from EEE 4100 (curriculum says Capstone II is a continuation of Capstone I)"
+},
+{
+"code": "EEE 4201",
+"title": "Switchgear and Protection",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4-T2",
+"category": "EEE Core",
+"cos": [
+"To explain the types of Circuit breakers and relays for protection of Generators, Transformers and feeder bus bar from Over voltages.",
+"Describe the important neutral of grounding overall protection.",
+"Analyses of the phenomenon of over-voltage and its classification."
+],
+"map": {
+"1": [
+2
+],
+"2": [
+1
+],
+"3": [
+3
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4202",
+"title": "Switchgear and Protection Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L4-T2",
+"category": "EEE Core",
+"cos": [
+"Identify different types of protective devices used in generation transmission and distribution of power system.",
+"Compare Different types of circuit breakers and relays.",
+"Investigate the programming the relays according to the requirement of the system.",
+"Apply the knowledge earned in the course to solve real power system contingencies",
+"Demonstrate effective individual and team working skills"
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+5
+],
+"4": [
+12
+],
+"5": [
+9
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4210",
+"title": "Industrial Attachment",
+"credit": 1.0,
+"type": "project",
+"lt": "L4-T2",
+"category": "Capstone & Attachment",
+"cos": [
+"Analyze modern tools and product development.",
+"Demonstrate ethical conduct and professional accountability while working in a team for the benefit of society.",
+"Understand the resource requirements and planning to facilitate the project's success.",
+"Apply the knowledge earned in the course to solve real power system contingencies",
+"Demonstrate effective individual and team working skills"
+],
+"map": {
+"1": [
+3,
+12
+],
+"2": [
+1,
+2,
+12
+],
+"3": [
+3
+]
+},
+"note": "CO4 and CO5 have no PO mapping in the curriculum"
+},
+{
+"code": "EEE 4121",
+"title": "Optoelectronics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"To get familiar with direct and indirect bandgap materials, radiative and non- radiative recombination, luminescence and quantum efficiency in radiation.ptical absorption, photo-generated excess carriers, minority carrier life time,",
+"To get introduced with properties of light:Particle and wave nature of light, polarization, interference, diffraction and blackbody radiation.",
+"To explain broadly about Light emitting diode (LED) and its principle of operation.",
+"To gather clear concept about stimulated emission and light amplification, semiconductor lasers and quantum well lasers.",
+"To explain about photo-detectors, characteristics of photodetectors, types of photodetectors. Employ knowledge about solar cells and its characteristics, Solar energy and spectrum, silicon and Schottkey solar cells.",
+"To get familiar with Modulation of light and types of it and also gather basic knowledge about integrated optics."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+1
+],
+"4": [
+2
+],
+"5": [
+1,
+2
+],
+"6": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4123",
+"title": "Analog Integrated Circuits",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Design analog integrated circuits in a more comprehensive manner with consideration of tradeoffs.",
+"Design basic analog integrated circuits in a standard flow with consideration of performance and powers.",
+"Develop a basic understanding and knowledge of the driving and limiting factors in circuit performance, of circuit design techniques, and of technology issues important to integrated amplifier circuits"
+],
+"map": {
+"1": [
+3
+],
+"2": [
+4
+],
+"3": [
+1
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4125",
+"title": "Semiconductor Device Theory",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Know the concept of lattice vibration. To be familiarized with different instruments and methods of controlling power flow.",
+"Explain the basic knowledge about the band structure of semiconductor devices.",
+"Analyze the inner working of semiconductor p-n diodes, Schottky barrier diodes and new semiconductor devices.",
+"Explain the scattering theories and mechanisms in different semiconductor materials",
+"Explain different carrier transport models in semiconductor devices"
+],
+"map": {
+"1": [
+1
+],
+"2": [
+3
+],
+"3": [
+4
+],
+"4": [
+2
+],
+"5": [
+4
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4127",
+"title": "Microcontroller and Embedded System Design",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Explain the fundamental knowledge and principles of the embedded systems design and its process",
+"Recognize and classify microcontroller peripherals",
+"Apply the knowledge and understanding of the microcontroller technology both for hardware and software",
+"Apply and analyze by programming the microcontroller in Assembly and C programming languages using Integrated Development Environments"
+],
+"map": {
+"1": [
+1
+],
+"2": [
+1
+],
+"3": [
+2
+],
+"4": [
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4129",
+"title": "VLSI Circuits",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Identify the various IC fabrication methods.",
+"Express the Layout of simple MOS circuit using Lambda based design rules.",
+"Apply the Lambda based design rules for subsystem design.",
+"Differentiate various CMOS architectures",
+"Design an application using latest technology tools."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+1
+],
+"3": [
+1,
+3
+],
+"4": [
+2,
+4
+],
+"5": [
+2,
+4,
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4130",
+"title": "VLSI Circuits Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Analyze Digital Integrated Circuits & programmable circuits.",
+"Design combinational and sequential circuits using VHDL on FPGA.",
+"Design Implement schematic and layout of various digital CMOS logic circuits using EDA tools."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+3
+],
+"3": [
+2,
+4,
+5,
+10,
+12
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4221",
+"title": "Digital Integrated Circuit Design",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"To obtain clear Concept about the DTL, TTL, ECL.",
+"Explain the principle and structure of CMOS logic families.",
+"Explain the concept of data converter and A/D converter."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4223",
+"title": "Advanced VLSI Circuits",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Understand advanced VLSI Design.",
+"Express the Layout of different circuit topologies using advanced knowledge.",
+"Apply the advanced knowledge for application specific IC design.",
+"Differentiate various FPGA architectures.",
+"Design an application specific using latest technology tools."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+1
+],
+"3": [
+1,
+3
+],
+"4": [
+2,
+5
+],
+"5": [
+2,
+5,
+6
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4225",
+"title": "Biomedical Instrumentation",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Demonstrate knowledge and understanding on the human physiology & anatomy (as appropriate to an engineer) to enable engagement with clinicians.",
+"Explain the principles of Physiological measurements and medical imaging systems applied by clinicians and biomedical researchers to their field.",
+"Demonstrate knowledge and understanding of Electrical and electronic methods for biomolecular and cellular based analytical and diagnostic applications.",
+"Explain emerging technologies in biomedical engineering."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+2
+],
+"4": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4227",
+"title": "Processing and Fabrication Technology",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Electronics",
+"cos": [
+"Test integrated circuit, fabrication and its efficiency and performance in Embedded system.",
+"Use special Doping techniques for Diffusion and ion implantation.",
+"Explain Photoreactive materials, pattern generation, pattern",
+"Explain Photo-reactive materials, pattern generation, pattern transfer and metallization.",
+"Explain the various testing systems and packaging devices.",
+"Explain the MOSFET and its type for specific purpose(s)."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2,
+5
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+]
+},
+"note": "CO6 has no PO mapping in the curriculum"
+},
+{
+"code": "EEE 4261",
+"title": "Microwave Engineering",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Communication",
+"cos": [
+"Analyze typical microwave networks using impedance, admittance, transmission and scattering matrix representations.",
+"Analyze the wave propagation in TE, TM or TEM modes in structures like rectangular, circular and elliptical waveguides.",
+"Apply Smith Chart for solution of transmission line problems and impedance matching.",
+"Analyze different types of microwave components and antennas including microstrip patch and arrays",
+"Explain the radiation patterns and properties of different types of dipoles."
+],
+"map": {
+"1": [
+1,
+2,
+9
+],
+"2": [
+1,
+2,
+9
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2,
+9
+],
+"5": [
+1,
+2,
+5,
+9
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4263",
+"title": "Mobile Cellular Communication",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Communication",
+"cos": [
+"Explain different background theories related to mobile communication systems",
+"Apply analytical techniques to portray the abstractions in the real-life cellular systems.",
+"Analyze modern cellular systems with respect to different underlying protocols."
+],
+"map": {
+"1": [
+1
+],
+"2": [
+2
+],
+"3": [
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4265",
+"title": "Random Signals and Processes",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Communication",
+"cos": [
+"Develop the ability to find correlation, CDF, PDF and probability of random signals.",
+"Analyze continuous and discrete time random processes.",
+"Explain the concepts of stationary and wide-sense stationarity, and appreciate their significance."
+],
+"map": {
+"1": [
+2,
+5
+],
+"2": [
+3,
+5
+],
+"3": [
+2,
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4267",
+"title": "Advanced Digital Signal Processing",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Communication",
+"cos": [
+"Explain the filter design related to adaptive signal processing and to introduce different algorithms to implement adaptive signal processing",
+"Explain different methods of spectral estimation both in non-parametric and parametric methods.",
+"Explain the fundamentals of multi-rate systems and filter banks; design multi rate systems and filter banks",
+"Familiarize with the most commonly used wavelets",
+"Demonstration of ability to understand the fundamental concepts of estimation and detection theory",
+"Apply MATLAB and Simulink to Design Filters"
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+4
+],
+"6": [
+1,
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4141",
+"title": "Power System Reliability",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Compare different probability distribution functions.",
+"Construct the load models for assessment of reliability of various types of interconnected power systems.",
+"Choose the evaluation techniques from the gained knowledge to interpret practical reliability problems."
+],
+"map": {
+"1": [
+2
+],
+"2": [
+6
+],
+"3": [
+6
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4143",
+"title": "Renewable Energy Technology",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Recognize the need of renewable energy technologies and their role in the energy demand",
+"Distinguish between the sustainable energy sources and fossil energy sources with emphasis on photovoltaic and wind power system",
+"Explain the operating principles of renewable energy production from various renewable sources.",
+"Design a simple small-scale photovoltaic energy system",
+"Compare the advantages and disadvantages of various energy technologies and purpose the best possible Energy convention system for a particular location",
+"Determine the harnessing and implementation procedure of different renewable energy sources"
+],
+"map": {
+"1": [
+1
+],
+"2": [
+4
+],
+"3": [
+4
+],
+"4": [
+2
+],
+"5": [
+1
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4145",
+"title": "Advanced Industrial and Power Electronics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Explain the steady state switching converters and power pole of switch mode power conversion.",
+"Analyze the working principle of DC-DC converters",
+"Explain the power management using multi-phase voltage regulator",
+"Analyze the working of AC-DC and DC-AC PWM rectifier and inverter",
+"Apply the concept of power converters for renewable energy generation and distribution.",
+"Explain the working of ZVS and ZCS."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+3
+],
+"3": [
+1,
+3
+],
+"4": [
+1,
+3
+],
+"5": [
+1,
+3,
+5
+],
+"6": [
+1,
+3,
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4241",
+"title": "Nuclear Engineering",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Explain Atomic Structure, Nuclear Reactions, Radiation, Boiling, Condensation, Radioactive Waste Disposal, Instrumentation & Control Systems, and Application of Radio Isotopes in Medical Science.",
+"Calculate Half-life, decay rate, Activity and Reliability Parameters.",
+"Classify Different Nuclear Fuel Cycles, NPP Reactors, and Explain Different Nuclear Systems.",
+"Explain different Nuclear Reactors, Next generation of NPP and IAEA Safety Standards.",
+"Evaluate the effects of frequency & voltage change on NPP operation, and different NPP Accidents."
+],
+"map": {
+"1": [
+1,
+7
+],
+"2": [
+1,
+2,
+9
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+12
+],
+"5": [
+1,
+2,
+7
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4243",
+"title": "Energy Modeling and Policy Analysis",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Explain basic insights of energy system modelling and analysis including sectoral interaction between energy, economy, and environmental effects.",
+"Discuss about decision making process in policy and energy planning.",
+"Show the software tools for solving energy system analysis and planning."
+],
+"map": {
+"1": [
+1,
+3
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+5
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4245",
+"title": "Power System Operation and Control",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Recognize the necessity of vertically integrated power system and deregulated power system.",
+"Explain SCADA & EMS.",
+"Choose from various data acquisition devices necessary for practical purpose.",
+"Compare and utilize static and dynamic power security.",
+"Compose the application functions like UC, OPF, ACE and AGC etc.",
+"Compare and evaluate electricity market operations with the knowledge of GenCos, ISO, DisCos etc."
+],
+"map": {
+"1": [
+6
+],
+"2": [
+5
+],
+"3": [
+7
+],
+"4": [
+8
+],
+"5": [
+5
+],
+"6": [
+7
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4247",
+"title": "High Voltage Engineering",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Test the cascade transformer and calculate its efficiency and performance in distribution system.",
+"Use special purpose transformer for measurement and protection.",
+"Compute the performance of electrostatic generators in various modes.",
+"Explain the advantages of corona effect",
+"Explain the various control of surge arrester and surge diverter"
+],
+"map": {
+"1": [
+2
+],
+"2": [
+1,
+3
+],
+"3": [
+1,
+3
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4249",
+"title": "Programmable Logic Controller",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Demonstrate knowledge of programmable logic controllers",
+"Demonstrate knowledge of process control systems.",
+"Apply Program using ladder logic programming of software.",
+"Design PLC based system for process control.",
+"Use digital and analog I/O.",
+"explain various timers, counters, fault and interrupt systems."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "EEE 4251",
+"title": "Power Plant Engineering",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – Power",
+"cos": [
+"Develop the knowledge about principles of different conventional power plants and their general layouts, the basic knowledge about the nonconventional power generation",
+"Explain the construction and principle of operation of different kinds of power plants.",
+"Collect knowledge the procedure, pros and cons of different energy modeling approaches",
+"Prepare the generation scheduling and tariff of electric power."
+],
+"map": {
+"1": [
+1,
+4
+],
+"2": [
+1,
+2
+],
+"3": [
+2
+],
+"4": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4181",
+"title": "Data Structure and Algorithm",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"Describe, and implement, the major algorithms for well-known combinatorial problems such as Sorting, Matrix Multiplication, Minimum Spanning Trees, and other problems listed in the syllabus.",
+"Demonstrate familiarity with algorithmic strategies such as Divide-and Conquer, the Greedy strategy and Dynamic Programming; and should be able to test these strategies on new problems and identify whether or not they are likely to be useful for those problems.",
+"Construct clear and rigorous arguments to prove correctness/running time bounds of algorithms, and should be able to present these arguments in writing.",
+"Explain the importance of the data structures used in a particular implementation of an algorithm, and how the data structure that is used can affect the running time.",
+"Construct simple lower bound arguments for algorithmic problems, and to understand the relationship between upper and lower bounds. Also, should be able to perform simple average-case analyses of the running-time of an algorithm, as well as worst-case analyses."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+2,
+3
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+3
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4183",
+"title": "Computer Networks",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"Test the OSI Model and various layers of model.",
+"Use guided transmission media for networking.",
+"Compute the performance of various layer of TCP model.",
+"Explain the various types of internet protocol their subclass and DNS.",
+"Explain the operation of OSI and TCP model and their comparison"
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1
+],
+"3": [
+2,
+4
+],
+"4": [
+3
+],
+"5": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4185",
+"title": "Computer Architecture",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"Describe computer architecture concepts and mechanisms related to the design of modern processors, memories, and networks and explain how these concepts and mechanisms interact",
+"Apply this understanding to new computer architecture design problems within the context of balancing application requirements against technology constraints; more specifically, quantitatively assess a design’s execution time in cycles and qualitatively assess a design’s cycle time, area, and energy.",
+"Evaluate various design alternatives and make a compelling quantitative and/or qualitative argument for why one design is superior to the other approaches.",
+"Demonstrate the ability to implement and verify designs of varying complexity at the register transfer-level.",
+"Create new designs at the register transfer-level and the associated effective testing strategies",
+"Write concise yet comprehensive technical reports that describe designs implemented at the register transfer-level, explain the testing strategy used to verify functionality, and evaluate the designs to determine the superior approach."
+],
+"map": {
+"1": [
+1,
+3
+],
+"2": [
+2,
+3
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+3
+],
+"5": [
+1,
+2
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4281",
+"title": "Digital Image Processing",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"Review the fundamental concepts of a digital image processing system.",
+"Analyze images in the frequency and spatial domain using various transforms.",
+"Evaluate the techniques for image enhancement and image restoration.",
+"Categorize various compression techniques.",
+"Interpret image segmentation and representation and recognition techniques."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4283",
+"title": "Artificial Intelligence and Machine Learning",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"Able to list the objectives and functions of modern Artificial Intelligence.",
+"Able to design a Knowledge based system.",
+"Able to explain and implement search and adversarial (game) algorithms.",
+"Able to: Analyze the complexity of a given problem and come with suitable optimizations.",
+"Explain the fundamental issues and challenges of machine learning: data, model election, model complexity, etc.",
+"Evaluate the underlying mathematical relationships within and across Machine Learning algorithms and the paradigms of supervised and unsupervised learning."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4284",
+"title": "Artificial Intelligence and Machine Learning Lab",
+"credit": 1.5,
+"type": "lab",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"Understand the basic principles of artificial intelligence and machine learning algorithms, along with their practical uses in real-world scenarios.",
+"Address real-world challenges by creating appropriate algorithms based on artificial intelligence.",
+"Examine the practical difficulties encountered when deploying supervised and unsupervised machine learning algorithms in real-world situations.",
+"Effectively contribute as an individual and collaborate as a team member to ensure the project’s successful completion.",
+"Report effectively and ethically on the design done for the project along with oral presentation."
+],
+"map": {
+"1": [
+1,
+5
+],
+"2": [
+4
+],
+"3": [
+3
+],
+"4": [
+9
+],
+"5": [
+8,
+10
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4285",
+"title": "Bioinformatics",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"To get familiar with the history of bioinformatics along with different methods or techniques such as data mining, machine learning, database search techniques etc.",
+"To introduce with different bioinformatics software, analyze various algorithms for different existing methods such as string machine algorithms, graph matching algorithms",
+"To interpret different methods, techniques, algorithms and ability to make a comparison between these techniques and algorithms.",
+"Ability to design and evaluate algorithms for specific biological problems.",
+"To employ and describe the areas of applications of the techniques with necessary description."
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2
+],
+"4": [
+1,
+2
+],
+"5": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4287",
+"title": "Multimedia Design and Development",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"Explain authoring tools used in PC environment.",
+"Explain course software preparation steps.",
+"Explain screen design principles. Know screen design principles.",
+"Apply audio, movie and picture organization applications.",
+"include multimedia elements to software",
+"Prepare multimedia elements"
+],
+"map": {
+"1": [
+1,
+2,
+5
+],
+"2": [
+1,
+2
+],
+"3": [
+1,
+2,
+5
+],
+"4": [
+1,
+3,
+5
+],
+"5": [
+1,
+5
+],
+"6": [
+1,
+2
+]
+},
+"note": ""
+},
+{
+"code": "CSE 4289",
+"title": "Internet of Things",
+"credit": 3.0,
+"type": "theory",
+"lt": "L4 (Elective)",
+"category": "Elective – ICT",
+"cos": [
+"understand internet of Things and its hardware and software components",
+"Interface I/O devices, sensors and communication modules.",
+"Remotely monitor data and control devices",
+"Develop real life IoT based projects"
+],
+"map": {
+"1": [
+1,
+2
+],
+"2": [
+2
+],
+"3": [
+4
+],
+"4": [
+4,
+5
+]
+},
+"note": ""
+}
+]

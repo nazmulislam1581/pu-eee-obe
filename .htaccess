@@ -1,0 +1,12 @@
+# cPanel (Apache): users get a new app version straight after an update
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|main\.dart\.js|version\.json|manifest\.json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+</IfModule>
+
+# the .git folder (cPanel Git Version Control) must not be reachable from outside
+RedirectMatch 404 /\.git
