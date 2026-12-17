@@ -1,0 +1,8 @@
+seeded: 92 courses, 32 offerings
+[login][debug] Injecting <script> tag. Using callback.
+[login][warning] [.WebGL-0x1c4052fb000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[login][warning] [.WebGL-0x1c4052fb000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[admin][debug] Injecting <script> tag. Using callback.
+[admin][warning] [.WebGL-0x1c40032c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[admin][warning] [.WebGL-0x1c40032c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[teacher][debug] Injecting <script> tag. Using callback.

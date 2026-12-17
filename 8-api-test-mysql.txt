@@ -1,0 +1,77 @@
+=== 8-api-test-mysql ===
+TAP version 13
+# Subtest: setup: admin signs in, adds staff, teachers register and verify
+ok 1 - setup: admin signs in, adds staff, teachers register and verify
+  ---
+  duration_ms: 688.234732
+  type: 'test'
+  ...
+# Subtest: a verified user who is not on the staff list is blocked from all data
+ok 2 - a verified user who is not on the staff list is blocked from all data
+  ---
+  duration_ms: 156.187138
+  type: 'test'
+  ...
+# Subtest: no token or a bad token is refused
+ok 3 - no token or a bad token is refused
+  ---
+  duration_ms: 4.270459
+  type: 'test'
+  ...
+# Subtest: admin-only collections: staff can read, only admin can write
+ok 4 - admin-only collections: staff can read, only admin can write
+  ---
+  duration_ms: 67.092473
+  type: 'test'
+  ...
+# Subtest: staff list: a teacher sees only their own entry and cannot change it
+ok 5 - staff list: a teacher sees only their own entry and cannot change it
+  ---
+  duration_ms: 17.986215
+  type: 'test'
+  ...
+# Subtest: offerings: a teacher reads only their own and changes only the work fields while draft
+ok 6 - offerings: a teacher reads only their own and changes only the work fields while draft
+  ---
+  duration_ms: 89.838995
+  type: 'test'
+  ...
+# Subtest: batch_put imports many courses and can skip existing ones
+ok 7 - batch_put imports many courses and can skip existing ones
+  ---
+  duration_ms: 8.909553
+  type: 'test'
+  ...
+# Subtest: ETag: an unchanged list answers 304
+ok 8 - ETag: an unchanged list answers 304
+  ---
+  duration_ms: 12.485973
+  type: 'test'
+  ...
+# Subtest: bad input is refused
+ok 9 - bad input is refused
+  ---
+  duration_ms: 10.233851
+  type: 'test'
+  ...
+# Subtest: password reset sets a new password and signs the old sessions out
+ok 10 - password reset sets a new password and signs the old sessions out
+  ---
+  duration_ms: 188.070089
+  type: 'test'
+  ...
+# Subtest: sign out ends the session
+ok 11 - sign out ends the session
+  ---
+  duration_ms: 60.90122
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1365.809152

@@ -1,0 +1,5 @@
+=== 4-php-lint ===
+No syntax errors detected in api/index.php
+No syntax errors detected in api/install.php
+No syntax errors detected in api/lib.php
+No syntax errors detected in tests/api/setup.php

@@ -1,0 +1,162 @@
+=== 3-test ===
+00:00 +0: loading /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart
+00:00 +0: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: fixture file has all 92 courses
+00:00 +1: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: PHY 1101 matches the Excel workbook
+00:00 +2: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: PHY 1102 matches the Excel workbook
+00:00 +3: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: ENG 1103 matches the Excel workbook
+00:00 +4: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 1105 matches the Excel workbook
+00:00 +5: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 1106 matches the Excel workbook
+00:00 +6: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: MAT 1107 matches the Excel workbook
+00:00 +7: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: ME 1109 matches the Excel workbook
+00:00 +8: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CE 1110 matches the Excel workbook
+00:00 +9: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: ENG 1200 matches the Excel workbook
+00:00 +10: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: PHY 1201 matches the Excel workbook
+00:00 +11: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: PHY 1202 matches the Excel workbook
+00:00 +12: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 1203 matches the Excel workbook
+00:00 +13: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 1204 matches the Excel workbook
+00:00 +14: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 1205 matches the Excel workbook
+00:00 +15: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 1206 matches the Excel workbook
+00:00 +16: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: MAT 1207 matches the Excel workbook
+00:00 +17: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2101 matches the Excel workbook
+00:00 +18: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2103 matches the Excel workbook
+00:00 +19: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CHM 2105 matches the Excel workbook
+00:00 +20: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CHM 2106 matches the Excel workbook
+00:00 +21: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: MAT 2107 matches the Excel workbook
+00:00 +22: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: HUM 2109 matches the Excel workbook
+00:00 +23: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2111 matches the Excel workbook
+00:00 +24: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2201 matches the Excel workbook
+00:00 +25: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2202 matches the Excel workbook
+00:00 +26: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2203 matches the Excel workbook
+00:00 +27: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2204 matches the Excel workbook
+00:00 +28: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2205 matches the Excel workbook
+00:00 +29: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: MAT 2207 matches the Excel workbook
+00:00 +30: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 2209 matches the Excel workbook
+00:00 +31: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: ACT 2211 matches the Excel workbook
+00:00 +32: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3100 matches the Excel workbook
+00:00 +33: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3101 matches the Excel workbook
+00:00 +34: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3102 matches the Excel workbook
+00:00 +35: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3103 matches the Excel workbook
+00:00 +36: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3104 matches the Excel workbook
+00:00 +37: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3105 matches the Excel workbook
+00:00 +38: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: MAT 3107 matches the Excel workbook
+00:00 +39: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3109 matches the Excel workbook
+00:00 +40: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3110 matches the Excel workbook
+00:00 +41: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3201 matches the Excel workbook
+00:00 +42: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3203 matches the Excel workbook
+00:00 +43: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3204 matches the Excel workbook
+00:00 +44: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3205 matches the Excel workbook
+00:00 +45: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3206 matches the Excel workbook
+00:00 +46: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: MAT 3207 matches the Excel workbook
+00:00 +47: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3209 matches the Excel workbook
+00:00 +48: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3210 matches the Excel workbook
+00:00 +49: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 3211 matches the Excel workbook
+00:00 +50: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4100 matches the Excel workbook
+00:00 +51: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4101 matches the Excel workbook
+00:00 +52: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4103 matches the Excel workbook
+00:00 +53: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4104 matches the Excel workbook
+00:00 +54: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4105 matches the Excel workbook
+00:00 +55: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4106 matches the Excel workbook
+00:00 +56: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4107 matches the Excel workbook
+00:00 +57: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4200 matches the Excel workbook
+00:00 +58: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4201 matches the Excel workbook
+00:00 +59: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4202 matches the Excel workbook
+00:00 +60: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4210 matches the Excel workbook
+00:00 +61: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4121 matches the Excel workbook
+00:00 +62: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4123 matches the Excel workbook
+00:00 +63: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4125 matches the Excel workbook
+00:00 +64: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4127 matches the Excel workbook
+00:00 +65: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4129 matches the Excel workbook
+00:00 +66: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4130 matches the Excel workbook
+00:00 +67: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4221 matches the Excel workbook
+00:00 +68: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4223 matches the Excel workbook
+00:00 +69: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4225 matches the Excel workbook
+00:00 +70: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4227 matches the Excel workbook
+00:00 +71: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4261 matches the Excel workbook
+00:00 +72: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4263 matches the Excel workbook
+00:00 +73: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4265 matches the Excel workbook
+00:00 +74: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4267 matches the Excel workbook
+00:00 +75: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4141 matches the Excel workbook
+00:00 +76: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4143 matches the Excel workbook
+00:00 +77: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4145 matches the Excel workbook
+00:00 +78: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4241 matches the Excel workbook
+00:00 +79: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4243 matches the Excel workbook
+00:00 +80: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4245 matches the Excel workbook
+00:00 +81: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4247 matches the Excel workbook
+00:00 +82: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4249 matches the Excel workbook
+00:00 +83: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: EEE 4251 matches the Excel workbook
+00:00 +84: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4181 matches the Excel workbook
+00:00 +85: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4183 matches the Excel workbook
+00:00 +86: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4185 matches the Excel workbook
+00:00 +87: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4281 matches the Excel workbook
+00:00 +88: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4283 matches the Excel workbook
+00:00 +89: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4284 matches the Excel workbook
+00:00 +90: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4285 matches the Excel workbook
+00:00 +91: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4287 matches the Excel workbook
+00:00 +92: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: CSE 4289 matches the Excel workbook
+00:00 +93: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: program PO attainment matches the master workbook
+00:00 +94: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: levelFor uses the highest benchmark reached
+00:00 +95: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: a CO not assessed anywhere gets 0 and does not break averages
+00:00 +96: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: default plan assesses every CO at least twice
+00:00 +97: /home/runner/work/pu-eee-obe/pu-eee-obe/test/engine_test.dart: bloomFromText picks the first action verb
+00:02 +98: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: student list with batch 3 columns: ID, Name, Batch (header skipped)
+00:02 +99: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: student list with batch Sl, ID, Name, Batch layout
+00:02 +100: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: student list with batch default batch is used only when the row has none
+00:02 +101: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: student list with batch old lists without batch still work and are stored without a batch key
+00:02 +102: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: student list with batch batches are sorted numerically, "no batch" last
+00:02 +103: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: student list with batch Excel student template has the Batch column and imports back
+00:02 +104: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch EEE 3109: a batch result equals calculating that batch as its own class
+00:02 +105: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch EEE 3109: all-batches result is unchanged by batches
+00:02 +106: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch EEE 3110: a batch result equals calculating that batch as its own class
+00:02 +107: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch EEE 3110: all-batches result is unchanged by batches
+00:02 +108: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch EEE 4100: a batch result equals calculating that batch as its own class
+00:02 +109: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch EEE 4100: all-batches result is unchanged by batches
+00:02 +110: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch batches really give different attainment when their marks differ
+00:02 +111: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch unknown batch gives an empty result, not a crash
+00:02 +112: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch stored summary has one entry per batch ("no batch" under _none)
+00:02 +113: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: separate calculation per batch program level: a batch uses only that batch for every course
+00:02 +114: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: reports per batch PDF and Excel for one batch and for all batches
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:02 +114: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:03 +114: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: reports per batch PDF and Excel for one batch and for all batches
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:03 +115: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+00:03 +116: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+00:03 +117: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+00:03 +118: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+00:03 +119: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+00:03 +120: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+00:03 +121: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3109
+00:03 +121: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: batch PO report (semester by semester and cumulative) PDF and Excel are produced and show the batch and every semester
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:03 +122: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: batch PO report (semester by semester and cumulative) PDF and Excel are produced and show the batch and every semester
+00:03 +122: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3110
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:03 +123: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3110
+00:03 +124: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3110
+00:03 +125: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3110
+00:03 +126: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3110
+00:03 +127: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3110
+00:03 +127: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: marks and grade course report PDF and Excel contain the marks and grade for one batch
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:03 +128: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 3110
+00:03 +128: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: signature lines are in the footer of every page (long report has several pages)
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:03 +129: /home/runner/work/pu-eee-obe/pu-eee-obe/test/batch_test.dart: signature lines are in the footer of every page (long report has several pages)
+00:03 +129: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 4100
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:03 +130: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: course report and Excel files for EEE 4100
+00:03 +131: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: marks template round trip keeps every mark
+00:03 +132: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: student list parsing from pasted Excel text
+00:03 +133: /home/runner/work/pu-eee-obe/pu-eee-obe/test/report_output_test.dart: program report PDF and Excel for all 92 courses
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:04 +134: All tests passed!
