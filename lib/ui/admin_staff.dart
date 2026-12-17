@@ -52,6 +52,13 @@ class AdminStaff extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return StreamBuilder<List<AppUser>>(
+      stream: Db.I.users(),
+      builder: (context, usnap) => _list(context, {for (final u in usnap.data ?? const <AppUser>[]) u.email.toLowerCase(): u}),
+    );
+  }
+
+  Widget _list(BuildContext context, Map<String, AppUser> users) {
     return StreamBuilder<List<Staff>>(
       stream: Db.I.staffList(),
       builder: (context, snap) {
@@ -77,8 +84,18 @@ class AdminStaff extends StatelessWidget {
                 ListTile(
                   leading: CircleAvatar(child: Text(s.name.isEmpty ? '?' : s.name[0].toUpperCase())),
                   title: Text(s.name.isEmpty ? '(no name)' : s.name),
-                  subtitle: Text('${s.email}  |  ${s.isAdmin ? 'Admin' : 'Teacher'}${s.active ? '' : '  |  INACTIVE'}'),
+                  subtitle: Text('${s.email}  |  ${s.isAdmin ? 'Admin' : 'Teacher'}${s.active ? '' : '  |  INACTIVE'}'
+                      '  |  ${users[s.email.toLowerCase()] == null ? 'not registered yet' : users[s.email.toLowerCase()]!.verified ? 'registered, email verified' : 'registered, email NOT verified'}'),
                   trailing: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                    if (users[s.email.toLowerCase()] != null && !users[s.email.toLowerCase()]!.verified)
+                      TextButton(
+                        onPressed: () async {
+                          if (await confirm(context, 'Verify ${s.email}?', 'Use this only if you know this person owns the email and the verification mail did not arrive.', ok: 'Verify')) {
+                            if (context.mounted) await busy(context, () => Db.I.verifyUser(s.email), done: 'Verified.');
+                          }
+                        },
+                        child: const Text('Verify'),
+                      ),
                     Switch(
                       value: s.active,
                       onChanged: s.email == session.email

@@ -1,6 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../services/api.dart';
 import 'common.dart';
 
 class LoginPage extends StatefulWidget {
@@ -10,26 +10,17 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _name = TextEditingController();
   final _email = TextEditingController();
   final _pass = TextEditingController();
   final _pass2 = TextEditingController();
   bool _register = false;
   bool _busy = false;
   String? _error;
+  String? _info; // e.g. 'verification link sent'
+  bool _needsVerify = false;
 
-  String _msg(Object e) {
-    if (e is FirebaseAuthException) {
-      return switch (e.code) {
-        'invalid-credential' || 'wrong-password' || 'user-not-found' => 'Email or password is wrong.',
-        'email-already-in-use' => 'This email already has an account. Use "Sign in" or "Forgot password".',
-        'weak-password' => 'Password is too weak (use at least 8 characters).',
-        'invalid-email' => 'Email address is not valid.',
-        'too-many-requests' => 'Too many attempts. Please wait a few minutes.',
-        _ => e.message ?? e.code,
-      };
-    }
-    return e.toString();
-  }
+  String _msg(Object e) => e is ApiException ? e.message : e.toString();
 
   Future<void> _submit() async {
     final email = _email.text.trim().toLowerCase();
@@ -48,18 +39,46 @@ class _LoginPageState extends State<LoginPage> {
     setState(() {
       _busy = true;
       _error = null;
+      _info = null;
+      _needsVerify = false;
     });
     try {
       if (_register) {
-        final c = await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email, password: _pass.text);
-        await c.user?.sendEmailVerification();
+        final m = await Auth.instance.register(_name.text.trim(), email, _pass.text);
+        if (mounted) {
+          setState(() {
+            _register = false;
+            _info = m;
+            _pass.clear();
+            _pass2.clear();
+          });
+        }
       } else {
-        await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: _pass.text);
+        await Auth.instance.login(email, _pass.text);
+      }
+    } catch (e) {
+      setState(() {
+        _error = _msg(e);
+        _needsVerify = e is ApiException && e.needsVerify;
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _resend() async {
+    final email = _email.text.trim().toLowerCase();
+    try {
+      final m = await Auth.instance.resendVerification(email);
+      if (mounted) {
+        setState(() {
+          _error = null;
+          _needsVerify = false;
+          _info = m;
+        });
       }
     } catch (e) {
       setState(() => _error = _msg(e));
-    } finally {
-      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -70,8 +89,8 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
     try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
-      if (mounted) snack(context, 'Password reset link sent to $email (check Spam too).');
+      final m = await Auth.instance.requestReset(email);
+      if (mounted) snack(context, m);
     } catch (e) {
       setState(() => _error = _msg(e));
     }
@@ -113,6 +132,14 @@ class _LoginPageState extends State<LoginPage> {
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
                     ),
+                    if (_register) ...[
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _name,
+                        autofillHints: const [AutofillHints.name],
+                        decoration: const InputDecoration(labelText: 'Full name', border: OutlineInputBorder()),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     TextField(
                       controller: _pass,
@@ -135,9 +162,14 @@ class _LoginPageState extends State<LoginPage> {
                         style: TextStyle(fontSize: 12, color: Colors.black54),
                       ),
                     ],
+                    if (_info != null) ...[
+                      const SizedBox(height: 12),
+                      Text(_info!, style: TextStyle(color: Colors.green.shade800)),
+                    ],
                     if (_error != null) ...[
                       const SizedBox(height: 12),
                       Text(_error!, style: TextStyle(color: Colors.red.shade700)),
+                      if (_needsVerify) TextButton(onPressed: _resend, child: const Text('Send the verification email again')),
                     ],
                     const SizedBox(height: 18),
                     FilledButton(

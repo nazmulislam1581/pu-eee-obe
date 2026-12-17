@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../engine/obe_engine.dart';
@@ -8,12 +7,11 @@ const kBrand = Color(0xFF1F4E79);
 const kInputFill = Color(0xFFFFF2CC);
 const kResultFill = Color(0xFFE2EFDA);
 
-/// Who is signed in, plus the live global settings.
+/// Who is signed in (staff entry), plus the live global settings.
 class Session {
   final Staff staff;
   final ObeSettings settings;
-  final User user;
-  const Session(this.staff, this.settings, this.user);
+  const Session(this.staff, this.settings);
   String get email => staff.email.toLowerCase();
   bool get isAdmin => staff.isAdmin;
 }

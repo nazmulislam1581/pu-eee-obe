@@ -1,16 +1,13 @@
 {
-  "name": "pu-eee-obe-rules-tests",
+  "name": "pu-eee-obe-tests",
   "private": true,
   "type": "module",
-  "description": "Security-rules tests for the PU EEE OBE Firestore database (run with the Firebase emulator).",
+  "description": "API permission tests and the browser smoke test for the PU EEE OBE system (PHP API + MySQL on cPanel).",
   "scripts": {
-    "test:rules": "firebase emulators:exec --only firestore --project demo-obe \"node --test tests/rules/rules.test.js\"",
-    "test:e2e": "firebase emulators:exec --only auth,firestore,hosting --project demo-obe \"node tests/e2e/smoke.mjs\""
+    "test:api": "node --test tests/api/api.test.mjs",
+    "test:e2e": "node tests/e2e/smoke.mjs"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^4.0.0",
-    "firebase": "^11.0.0",
-    "firebase-tools": "^14.0.0",
     "playwright": "^1.50.0"
   }
 }

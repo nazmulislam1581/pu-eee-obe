@@ -1,5 +1,5 @@
 name: pu_eee_obe
-description: OBE CO/PO attainment system for the Department of EEE, Prime University (Flutter Web + Firebase).
+description: OBE CO/PO attainment system for the Department of EEE, Prime University (Flutter Web + PHP/MySQL on cPanel).
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,9 +9,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  firebase_core: ^5.3.0
-  firebase_auth: ^7.2.0
-  cloud_firestore: ^7.3.0
   http: ^1.7.0
   web: ^1.1.2
   excel: ^4.0.6

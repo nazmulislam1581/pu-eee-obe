@@ -21,3 +21,6 @@ firestore-debug.log
 # Node (rules tests)
 node_modules/
 package-lock.json
+
+# server database settings (created by api/install.php)
+api/config.php

@@ -1,4 +1,4 @@
-name: Build, test and deploy
+name: Build, test and deploy (cPanel)
 
 on:
   push:
@@ -8,14 +8,21 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HAS_FIREBASE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' && vars.FIREBASE_PROJECT_ID != '' }}
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: obe_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot" --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v4
 
@@ -28,12 +35,12 @@ jobs:
         with:
           node-version: 22
 
-      - uses: actions/setup-java@v4
+      - uses: shivammathur/setup-php@v2
         with:
-          distribution: temurin
-          java-version: 21
+          php-version: '8.3'
+          extensions: pdo_mysql, pdo_sqlite, mbstring
 
-      - name: Pub get, analyze, test, build (logs kept)
+      - name: Pub get, analyze, test, build, API tests, browser test (logs kept)
         id: checks
         shell: bash
         run: |
@@ -47,15 +54,43 @@ jobs:
           }
           flutter --version > ci-logs/flutter-version.txt 2>&1
           run 1-pub-get flutter pub get
-          flutter pub deps --style=compact > ci-logs/deps.txt 2>&1 || true
           run 2-analyze flutter analyze --no-fatal-infos
           run 3-test flutter test --reporter expanded
           mkdir -p ci-logs/reports && cp -r build/test-output/* ci-logs/reports/ 2>/dev/null || true
-          run 4-build-web flutter build web --release
-          run 5-npm-install npm install --no-audit --no-fund
-          run 6-rules-test npm run test:rules
-          run 7-playwright-install npx playwright install --with-deps chromium
-          run 8-e2e npm run test:e2e
+          run 4-php-lint bash -c 'for f in api/*.php tests/api/*.php; do php -l "$f" || exit 1; done'
+          run 5-build-cpanel flutter build web --release --base-href "${{ vars.BASE_HREF || '/obe/' }}" --output build/web-cpanel
+          if [ -d build/web-cpanel ]; then
+            cp web/.htaccess build/web-cpanel/.htaccess
+            mkdir -p build/web-cpanel/api
+            cp api/index.php api/lib.php api/install.php api/.htaccess build/web-cpanel/api/
+            (cd build/web-cpanel && zip -qr ../obe-cpanel.zip .)
+            unzip -l build/obe-cpanel.zip > ci-logs/6-zip-contents.txt
+          fi
+          run 7-npm-install npm install --no-audit --no-fund
+          # API permission tests on a real MySQL (like the cPanel server) ...
+          cat > /tmp/mysql-config.php <<'PHP'
+          <?php return ['driver' => 'mysql', 'host' => '127.0.0.1', 'name' => 'obe_test', 'user' => 'root', 'pass' => 'root', 'test_mode' => true];
+          PHP
+          run 8-api-test-mysql bash -c '
+            cp /tmp/mysql-config.php api/config.php
+            php -r "require \"api/lib.php\"; \$p = db(); create_schema(\$p); create_admin(\$p, \"OBE Admin\", \"admin@pu.edu\", \"AdminPass!2027\");"
+            (php -S 127.0.0.1:8098 -t . >/tmp/php-mysql.log 2>&1 &) ; sleep 2
+            API_BASE=http://127.0.0.1:8098/api/index.php node --test tests/api/api.test.mjs
+            pkill -f "php -S 127.0.0.1:8098" || true
+            rm -f api/config.php'
+          # ... and the same tests plus the browser test on SQLite with the built app
+          run 9-playwright-install npx playwright install --with-deps chromium
+          run 10-e2e bash -c '
+            rm -rf /tmp/e2e && mkdir -p /tmp/e2e && ln -s "$PWD/build/web-cpanel" /tmp/e2e/obe
+            php tests/api/setup.php /tmp/obe-data "$PWD/build/web-cpanel/api/config.php"
+            (php -S 127.0.0.1:8099 -t /tmp/e2e >/tmp/php-e2e.log 2>&1 &) ; sleep 2
+            API_BASE=http://127.0.0.1:8099/obe/api/index.php node --test tests/api/api.test.mjs &&
+            php tests/api/setup.php /tmp/obe-data "$PWD/build/web-cpanel/api/config.php" &&
+            node tests/e2e/smoke.mjs
+            code=$?
+            pkill -f "php -S 127.0.0.1:8099" || true
+            rm -f build/web-cpanel/api/config.php
+            exit $code'
           echo "commit ${GITHUB_SHA}" >> ci-logs/summary.txt
           cat ci-logs/summary.txt
           echo "status=$status" >> "$GITHUB_OUTPUT"
@@ -77,45 +112,39 @@ jobs:
         if: steps.checks.outputs.status != '0'
         run: exit 1
 
-      - name: Upload web build
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-build
-          path: build/web
+      - name: Never ship a database config
+        run: test ! -e build/web-cpanel/api/config.php
 
-      - name: Deploy to Firebase Hosting
-        if: github.ref == 'refs/heads/main' && env.HAS_FIREBASE == 'true'
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
-          channelId: live
+      # cPanel Git Version Control: the built app + api/ on branch cpanel-build
+      - name: Publish build to branch cpanel-build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: ./.github/publish-branch.sh cpanel-build build/web-cpanel "cPanel build ${GITHUB_SHA}"
 
-  # Publishes the site on GitHub Pages (no Firebase deploy key needed).
-  # One-time setup: repo Settings > Pages > Source = "GitHub Actions".
-  pages:
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      # Manual upload: Releases > cpanel-latest > obe-cpanel.zip
+      - name: Publish cPanel zip (release cpanel-latest)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete cpanel-latest --yes --cleanup-tag || true
+          gh release create cpanel-latest build/obe-cpanel.zip \
+            --title "cPanel upload file (latest)" \
+            --notes "For batscompany.com/obe. Upload to public_html/obe in cPanel File Manager and Extract. First time: open api/install.php. commit ${GITHUB_SHA}" \
+            --target "${GITHUB_SHA}"
+
+      # Optional automatic upload: set the repo secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+      # The server's api/config.php is never touched.
+      - name: Deploy to cPanel via FTP
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - name: Build for GitHub Pages
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: build/web
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: build/web-cpanel/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/api/config.php

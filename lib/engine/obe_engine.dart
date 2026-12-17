@@ -1,4 +1,4 @@
-// Pure-Dart OBE calculation engine (no Flutter / Firebase imports).
+// Pure-Dart OBE calculation engine (no Flutter imports).
 //
 // The method is identical to the department's Excel workbooks:
 //  * For each assessment and CO: allocated marks = sum of the max marks of the

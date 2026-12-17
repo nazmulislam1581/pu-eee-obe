@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'engine/obe_engine.dart';
 
@@ -218,19 +217,18 @@ class Offering {
         'results': results,
       };
 
-  /// Fields a teacher is allowed to change (must match firestore.rules).
+  /// Fields a teacher is allowed to change (must match TEACHER_FIELDS in api/lib.php).
   Map<String, dynamic> teacherWorkMap() => {
         'students': students.map((s) => s.toMap()).toList(),
         'assessments': assessments.map((a) => a.toMap()).toList(),
         'results': results,
       };
 
-  factory Offering.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
-    final m = d.data() ?? {};
+  factory Offering.fromMap(String id, Map<String, dynamic> m) {
     final cos = ((m['cos'] as List?) ?? []).map((e) => e.toString()).toList();
-    DateTime? ts(dynamic v) => v is Timestamp ? v.toDate() : null;
+    DateTime? ts(dynamic v) => v is String ? DateTime.tryParse(v) : null;
     return Offering(
-      id: d.id,
+      id: id,
       semesterId: (m['semesterId'] ?? '').toString(),
       semesterName: (m['semesterName'] ?? '').toString(),
       courseId: (m['courseId'] ?? '').toString(),
@@ -317,3 +315,14 @@ class BatchRoster {
 
 /// Document id of a batch: "62" -> "62", "Spring 62" -> "spring-62".
 String batchIdFromName(String name) => name.trim().replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '').toLowerCase();
+
+
+/// A registered account (admin view): who has verified the email.
+class AppUser {
+  final String email;
+  final String name;
+  final bool verified;
+  const AppUser(this.email, this.name, this.verified);
+  factory AppUser.fromMap(Map<String, dynamic> m) =>
+      AppUser((m['email'] ?? '').toString(), (m['name'] ?? '').toString(), m['verified'] == true);
+}

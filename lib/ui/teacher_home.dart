@@ -1,7 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../models.dart';
+import '../services/api.dart';
 import '../services/db.dart';
 import 'common.dart';
 import 'offering_page.dart';
@@ -18,7 +18,7 @@ class TeacherHome extends StatelessWidget {
         actions: [
           Center(child: Text(session.staff.name.isEmpty ? session.email : session.staff.name)),
           const SizedBox(width: 8),
-          IconButton(tooltip: 'Sign out', onPressed: () => FirebaseAuth.instance.signOut(), icon: const Icon(Icons.logout)),
+          IconButton(tooltip: 'Sign out', onPressed: () => Auth.instance.signOut(), icon: const Icon(Icons.logout)),
         ],
       ),
       body: MyCourses(session: session),

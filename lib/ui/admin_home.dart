@@ -1,6 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
+import '../services/api.dart';
 import 'admin_batch_po.dart';
 import 'admin_batches.dart';
 import 'admin_courses.dart';
@@ -52,7 +51,7 @@ class _AdminHomeState extends State<AdminHome> {
         actions: [
           Center(child: Text(s.staff.name.isEmpty ? s.email : s.staff.name)),
           const SizedBox(width: 8),
-          IconButton(tooltip: 'Sign out', onPressed: () => FirebaseAuth.instance.signOut(), icon: const Icon(Icons.logout)),
+          IconButton(tooltip: 'Sign out', onPressed: () => Auth.instance.signOut(), icon: const Icon(Icons.logout)),
         ],
       ),
       drawer: wide

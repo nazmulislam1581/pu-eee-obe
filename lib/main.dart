@@ -1,9 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'engine/obe_engine.dart';
-import 'firebase_init.dart';
 import 'models.dart';
+import 'services/api.dart';
 import 'services/db.dart';
 import 'ui/admin_home.dart';
 import 'ui/common.dart';
@@ -12,13 +11,12 @@ import 'ui/teacher_home.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final error = await initFirebase();
-  runApp(ObeApp(startupError: error));
+  runApp(const ObeApp());
+  Auth.instance.init();
 }
 
 class ObeApp extends StatelessWidget {
-  final String? startupError;
-  const ObeApp({super.key, this.startupError});
+  const ObeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +29,7 @@ class ObeApp extends StatelessWidget {
         visualDensity: VisualDensity.compact,
         cardTheme: const CardThemeData(elevation: 1),
       ),
-      home: startupError != null ? MessagePage(title: 'Setup needed', message: startupError!) : const AuthGate(),
+      home: const AuthGate(),
     );
   }
 }
@@ -66,122 +64,88 @@ class MessagePage extends StatelessWidget {
   }
 }
 
-/// Signed out -> login; not verified -> verify; not on staff list -> blocked; else admin / teacher home.
-class AuthGate extends StatelessWidget {
+/// Signed out -> login; not on the staff list -> blocked; else admin / teacher home.
+/// (The server only gives a token to people whose email is verified.)
+class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
-
   @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.userChanges(),
-      builder: (context, snap) {
-        if (snap.connectionState == ConnectionState.waiting) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
-        }
-        final user = snap.data;
-        if (user == null) return const LoginPage();
-        if (!user.emailVerified) return VerifyEmailPage(user: user);
-        return StaffGate(key: ValueKey(user.uid), user: user);
-      },
-    );
-  }
+  State<AuthGate> createState() => _AuthGateState();
 }
 
-class VerifyEmailPage extends StatelessWidget {
-  final User user;
-  const VerifyEmailPage({super.key, required this.user});
-
-  @override
-  Widget build(BuildContext context) {
-    return MessagePage(
-      title: 'Verify your email',
-      message: 'A verification link was sent to ${user.email}. Open the link from your inbox (check Spam too), '
-          'then press "I have verified".',
-      actions: [
-        FilledButton(
-          onPressed: () async {
-            await user.reload();
-            await FirebaseAuth.instance.currentUser?.getIdToken(true);
-            final u = FirebaseAuth.instance.currentUser;
-            if (context.mounted && u != null && !u.emailVerified) {
-              snack(context, 'Not verified yet. Please open the link in the email first.', error: true);
-            }
-          },
-          child: const Text('I have verified'),
-        ),
-        OutlinedButton(
-          onPressed: () async {
-            try {
-              await user.sendEmailVerification();
-              if (context.mounted) snack(context, 'Verification email sent again.');
-            } catch (e) {
-              if (context.mounted) snack(context, '$e', error: true);
-            }
-          },
-          child: const Text('Send again'),
-        ),
-        TextButton(onPressed: () => FirebaseAuth.instance.signOut(), child: const Text('Sign out')),
-      ],
-    );
-  }
-}
-
-class StaffGate extends StatefulWidget {
-  final User user;
-  const StaffGate({super.key, required this.user});
-  @override
-  State<StaffGate> createState() => _StaffGateState();
-}
-
-class _StaffGateState extends State<StaffGate> {
-  late Future<Staff?> _staff;
+class _AuthGateState extends State<AuthGate> {
+  final Auth _auth = Auth.instance;
 
   @override
   void initState() {
     super.initState();
-    _staff = _load();
+    _auth.addListener(_rebuild);
   }
 
-  Future<Staff?> _load() async {
-    await widget.user.getIdToken(true); // make sure the token carries email_verified
-    return Db.I.staffFor(widget.user.email ?? '');
+  @override
+  void dispose() {
+    _auth.removeListener(_rebuild);
+    super.dispose();
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Staff?>(
-      future: _staff,
-      builder: (context, snap) {
-        if (snap.connectionState != ConnectionState.done) {
+    if (!_auth.ready) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (_auth.bootError != null) {
+      return MessagePage(
+        title: 'Cannot reach the server',
+        message: _auth.bootError!,
+        actions: [
+          FilledButton(onPressed: _auth.retry, child: const Text('Try again')),
+          TextButton(onPressed: _auth.signOut, child: const Text('Sign out')),
+        ],
+      );
+    }
+    if (!_auth.signedIn) return const LoginPage();
+    final staff = _auth.staff;
+    if (staff == null || !staff.active) {
+      return MessagePage(
+        title: 'Access not granted',
+        message: '${_auth.email} is not on the staff list (or is inactive). Ask the OBE admin to add this email, then sign in again.',
+        actions: [
+          FilledButton(
+            onPressed: () async {
+              try {
+                await _auth.reloadStaff();
+              } catch (e) {
+                if (context.mounted) snack(context, '$e', error: true);
+              }
+            },
+            child: const Text('Try again'),
+          ),
+          TextButton(onPressed: _auth.signOut, child: const Text('Sign out')),
+        ],
+      );
+    }
+    return SettingsGate(key: ValueKey(_auth.email), staff: staff);
+  }
+}
+
+class SettingsGate extends StatelessWidget {
+  final Staff staff;
+  const SettingsGate({super.key, required this.staff});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<ObeSettings>(
+      stream: Db.I.settings(),
+      builder: (context, s) {
+        if (!s.hasData) {
+          if (s.hasError) {
+            return MessagePage(title: 'Error', message: '${s.error}', actions: [TextButton(onPressed: Auth.instance.signOut, child: const Text('Sign out'))]);
+          }
           return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
-        final staff = snap.data;
-        if (snap.hasError || staff == null || !staff.active) {
-          return MessagePage(
-            title: 'Access not granted',
-            message: snap.hasError
-                ? 'Could not check your access: ${snap.error}'
-                : '${widget.user.email} is not on the staff list (or is inactive). Ask the OBE admin to add this email, '
-                    'then sign in again.',
-            actions: [
-              FilledButton(onPressed: () => setState(() => _staff = _load()), child: const Text('Try again')),
-              TextButton(onPressed: () => FirebaseAuth.instance.signOut(), child: const Text('Sign out')),
-            ],
-          );
-        }
-        return StreamBuilder<ObeSettings>(
-          stream: Db.I.settings(),
-          builder: (context, s) {
-            if (!s.hasData) {
-              if (s.hasError) {
-                return MessagePage(title: 'Error', message: '${s.error}');
-              }
-              return const Scaffold(body: Center(child: CircularProgressIndicator()));
-            }
-            final session = Session(staff, s.data!, widget.user);
-            return staff.isAdmin ? AdminHome(session: session) : TeacherHome(session: session);
-          },
-        );
+        final session = Session(staff, s.data!);
+        return staff.isAdmin ? AdminHome(session: session) : TeacherHome(session: session);
       },
     );
   }

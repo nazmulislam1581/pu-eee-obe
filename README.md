@@ -1,53 +1,42 @@
-# PU EEE OBE Attainment System
+# PU EEE - OBE Attainment System
 
-Prime University, Department of EEE er jonno OBE (Outcome-Based Education) CO/PO attainment web application.
-**Flutter Web + Firebase** (Authentication + Cloud Firestore + Hosting) diye banano. Firebase er **free (Spark) plan** e cholbe.
+Prime University, EEE Department er CO/PO attainment system.
+**Flutter Web + PHP API + MySQL (cPanel)** diye banano. Live address: **https://batscompany.com/obe**
 
-- Teacher ra login kore nijer course er student list, question setup (marks, CO, Bloom level) ar marks dey, tarpor **Submit** kore.
-- System department er Excel workbook er **same method** e CO attainment ar Course PO attainment calculate kore.
-- Admin dashboard e semester-wise **Program PO attainment**, Level-Term breakdown, ar protita course er status dekha jay.
-- Course report ar program report **A4 PDF** (protita page e "Page x of y") ar **Excel** e download kora jay.
-- Curriculum (92 ta course, COs, CO-PO mapping) app er moddhe deya ache: admin ekta button chaplei import hoy.
+(Ager Firebase version soriye deya hoyeche: ekhon sob data tomar cPanel er MySQL database e thake.)
 
 ---
 
-## 1. Ekbar-er setup (admin / IT)
+## 1. Ekbar setup (cPanel, batscompany.com/obe)
 
-### 1.1 Firebase project
-1. <https://console.firebase.google.com> e jao -> **Add project** -> naam dao (jemon `pu-eee-obe`). Google Analytics lagbe na.
-2. **Build > Authentication > Get started > Sign-in method** -> **Email/Password** enable koro.
-3. **Build > Firestore Database > Create database** -> location `asia-south1` (Mumbai) -> **production mode**.
-4. **Firestore > Rules** tab e ei repo er [`firestore.rules`](firestore.rules) file er purota lekha paste kore **Publish** koro.
-5. **Project settings (gear icon) > General > Your apps > Web (`</>`)** -> app register koro (naam `obe-web`), "Firebase Hosting" tick dite paro.
+### 1.1 Database toiri
+cPanel > **MySQL Databases**:
+1. **Create New Database**: naam `obe` dao -> full naam hobe `batscompany_obe`.
+2. **Add New User**: username `obe` -> full naam `batscompany_obe`, ekta shokto password dao (password ta kothao likhe rakho, 1.3 e lagbe).
+3. **Add User To Database**: user `batscompany_obe` -> database `batscompany_obe` -> **ALL PRIVILEGES** -> Make Changes.
 
-### 1.2 Prothom admin toiri
-Staff list khali thakle keu dhukte parbe na, tai prothom admin ke hate add korte hoy:
-1. **Firestore > Start collection** -> Collection ID: `staff`
-2. Document ID: **tomar email, choto hater (lowercase)**, jemon `nazmul@primeuniversity.edu.bd`
-3. Fields:
-   - `name` (string): tomar naam
-   - `role` (string): `admin`
-   - `active` (boolean): `true`
-4. Save.
+### 1.2 Website upload
+GitHub repo > **Releases > cpanel-latest** theke `obe-cpanel.zip` download koro.
+cPanel > **File Manager** > `public_html` e `obe` folder banao -> oi folder e zip upload -> **Extract**.
 
-### 1.3 Website deploy (GitHub Actions diye, automatic)
-Ei repo te push korlei GitHub Actions app ta build ar test kore. Deploy o automatic korte:
-1. Firebase console -> **Project settings > Service accounts > Generate new private key** -> JSON file download hobe.
-2. GitHub repo -> **Settings > Secrets and variables > Actions**:
-   - **Secrets** tab -> New secret: `FIREBASE_SERVICE_ACCOUNT` = JSON file er purota lekha.
-   - **Variables** tab -> New variable: `FIREBASE_PROJECT_ID` = tomar project ID (jemon `pu-eee-obe`).
-3. **Actions** tab -> "Build, test and deploy" -> **Run workflow**. Shesh hole site paowa jabe:
-   `https://<project-id>.web.app`
+(Automatic upload chaile: repo **Settings > Secrets and variables > Actions** e secret `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` ar variable `FTP_SERVER_DIR` (jemon `./public_html/obe/`) dao. Tarpor protita push e site nije update hoy. Server er `api/config.php` kokhono chhuye na.)
 
-> Hate deploy korte chaile: [Flutter](https://docs.flutter.dev/get-started/install) ar [Firebase CLI](https://firebase.google.com/docs/cli) install kore
-> `flutter build web --release` tarpor `firebase deploy --project <project-id>` (eta rules o deploy kore).
+### 1.3 Install page
+Browser e kholo: **https://batscompany.com/obe/api/install.php**
+- Database name: `batscompany_obe`, Database user: `batscompany_obe`, Database password: 1.1 e deya password.
+- Admin name, admin email, admin password (minimum 8 character): eta diye tumi prothom admin hisebe sign in korbe.
+- **Set up** chapo. Table toiri hobe ar `api/config.php` lekha hobe. Setup shesh hole oi page ar kichu bodlate pare na.
+
+Ekhon **https://batscompany.com/obe** e admin email/password diye Sign in koro.
 
 ### 1.4 App e prothom bar
-1. Site khule **Register** -> 1.2 e deya email + notun password -> email e asha **verification link** e click -> "I have verified".
-2. **Courses** -> **Import curriculum** (92 ta course ashbe).
-3. **Settings** -> **Add semester** (jemon `Spring 2027`) -> active hobe. Threshold (60%), level (50/60/80%) ar PO target (2.0) dorkar hole bodlao.
-4. **Staff** -> protita teacher er email, naam add koro.
-5. **Offerings** -> **Bulk create by Level-Term** (section A, B ...) ba **New offering** -> protita offering e teacher assign koro.
+1. **Courses** -> **Import curriculum** (92 ta course ashbe).
+2. **Settings** -> **Add semester** (jemon `Spring 2027`) -> active hobe. Threshold (60%), level (50/60/80%) ar PO target (2.0) dorkar hole bodlao.
+3. **Staff** -> protita teacher er email, naam add koro. Teacher site e **Register** kore, email e asha link e click kore verify korbe. Email na ashle Staff page e **Verify** button ache.
+4. **Batches** -> batch toiri kore student list dao.
+5. **Offerings** -> **Bulk create by Level-Term** ba **New offering** -> teacher, batch, section assign koro.
+
+> Email pathano hoy server er `mail()` diye. Spam folder dekhte bolo. Na ashle admin Staff page theke **Verify** chapte pare.
 
 ---
 
@@ -84,27 +73,29 @@ App protiti 60 second e nije save kore; upore **Save** button o ache.
 | Check | Ki dekhe |
 |---|---|
 | `flutter analyze` | code e error / warning nai |
-| `test/engine_test.dart` | 92 ta Excel workbook er CO/PO result ar program PO result app er engine er sathe hubohu mile |
-| `test/report_output_test.dart` | PDF report, Excel export toiri hoy; Excel marks template upload korle sob marks thik moto fire ashe |
-| `tests/rules/rules.test.js` | Firebase emulator e 17 ta security rule test (teacher onner course dekhte/bodlate pare na, submit er por lock, ityadi) |
-| `tests/e2e/smoke.mjs` | Emulator e sample data diye browser e app chalay, admin ar teacher hisebe screenshot ney |
-| `flutter build web` | website build hoy |
+| `test/engine_test.dart` | 92 ta Excel workbook er CO/PO result app er engine er sathe hubohu mile |
+| `test/batch_test.dart`, `test/report_output_test.dart` | batch-wise hishab, PDF / Excel report |
+| PHP lint | `api/*.php` e syntax error nai |
+| `tests/api/api.test.mjs` | Asol MySQL e ar SQLite e API permission test: staff list e na thakle register hoy na, verify chhara login hoy na, teacher onner course dekhte/bodlate pare na, submit er por lock, batch shudhu admin bodlay |
+| `tests/e2e/smoke.mjs` | Sample data diye browser e app chalay, admin ar teacher hisebe screenshot ney |
+| `flutter build web` | website build hoy, `obe-cpanel.zip` toiri hoy |
 
 Protita run er log, screenshot ar sample report `ci-results` branch e thake.
 
 ## 5. Security
-- Shudhu `staff` list e thaka, email-verified account dhukte pare.
+- Shudhu `staff` list e thaka, email-verified account dhukte pare. Password hash kora thake, login 30 din chole.
 - Teacher shudhu tar nijer assigned course dekhe, ar shudhu draft thakle students/marks bodlate pare.
-- Admin sob dekhe ar bodlate pare. Rules: [`firestore.rules`](firestore.rules).
+- Admin sob dekhe ar bodlate pare. Niyom gula [`api/index.php`](api/index.php) e.
+- Database password shudhu server er `api/config.php` e thake (GitHub e jay na).
 
 ## 6. Folder
 | Path | Ki |
 |---|---|
 | `lib/engine/obe_engine.dart` | CO/PO calculation (pure Dart) |
-| `lib/models.dart`, `lib/services/db.dart` | Firestore data |
+| `lib/models.dart`, `lib/services/db.dart`, `lib/services/api.dart` | data ar server er sathe jogajog |
 | `lib/services/pdf_reports.dart` | A4 PDF report |
 | `lib/services/excel_io.dart` | Excel import / export |
 | `lib/ui/` | screens (login, teacher, admin) |
+| `api/` | PHP API (`index.php`, `lib.php`) ar `install.php` |
 | `assets/curriculum.json` | PU EEE OBE curriculum (Jan 2024): 92 course |
-| `firestore.rules` | security rules |
-| `.github/workflows/ci.yml` | build + test + deploy |
+| `.github/workflows/ci.yml` | build + test + cPanel deploy |
