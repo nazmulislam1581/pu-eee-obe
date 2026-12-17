@@ -74,21 +74,25 @@ jobs:
           run 8-api-test-mysql bash -c '
             cp /tmp/mysql-config.php api/config.php
             php -r "require \"api/lib.php\"; \$p = db(); create_schema(\$p); create_admin(\$p, \"OBE Admin\", \"admin@pu.edu\", \"AdminPass!2027\");"
-            (php -S 127.0.0.1:8098 -t . >/tmp/php-mysql.log 2>&1 &) ; sleep 2
+            php -S 127.0.0.1:8098 -t . >/tmp/php-mysql.log 2>&1 &
+            pid=$!; sleep 2
             API_BASE=http://127.0.0.1:8098/api/index.php node --test tests/api/api.test.mjs
-            pkill -f "php -S 127.0.0.1:8098" || true
-            rm -f api/config.php'
+            code=$?
+            kill $pid || true
+            rm -f api/config.php
+            exit $code'
           # ... and the same tests plus the browser test on SQLite with the built app
           run 9-playwright-install npx playwright install --with-deps chromium
           run 10-e2e bash -c '
             rm -rf /tmp/e2e && mkdir -p /tmp/e2e && ln -s "$PWD/build/web-cpanel" /tmp/e2e/obe
             php tests/api/setup.php /tmp/obe-data "$PWD/build/web-cpanel/api/config.php"
-            (php -S 127.0.0.1:8099 -t /tmp/e2e >/tmp/php-e2e.log 2>&1 &) ; sleep 2
+            php -S 127.0.0.1:8099 -t /tmp/e2e >/tmp/php-e2e.log 2>&1 &
+            pid=$!; sleep 2
             API_BASE=http://127.0.0.1:8099/obe/api/index.php node --test tests/api/api.test.mjs &&
             php tests/api/setup.php /tmp/obe-data "$PWD/build/web-cpanel/api/config.php" &&
             node tests/e2e/smoke.mjs
             code=$?
-            pkill -f "php -S 127.0.0.1:8099" || true
+            kill $pid || true
             rm -f build/web-cpanel/api/config.php
             exit $code'
           echo "commit ${GITHUB_SHA}" >> ci-logs/summary.txt
